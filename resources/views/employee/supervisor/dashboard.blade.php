@@ -1,5 +1,5 @@
 @extends('layouts.app')
-@section('title', 'Dashboard Supervisor — SILABA')
+@section('title', 'Dashboard Supervisor — SILABU')
 
 @section('content')
 

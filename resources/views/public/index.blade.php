@@ -13,16 +13,16 @@
          style="background-image: url('{{ asset('assets/images/bg.jpg') }}')">
     </div>
     <div class="absolute inset-0"
-         style="background:linear-gradient(160deg,rgba(77,10,10,.82) 0%,rgba(154,19,19,.80) 40%,rgba(192,24,24,.88) 100%)">
+        style="background:linear-gradient(160deg, rgba(45,19,61,.82) 0%, rgba(79,38,102,.80) 40%, rgba(107,54,134,.88) 100%)">
     </div>
 
     <div class="relative z-10 w-full max-w-7xl mx-auto px-5 sm:px-6 py-14">
         <div class="max-w-2xl">
             <h1 class="text-3xl sm:text-4xl md:text-6xl font-extrabold text-white tracking-tight leading-none mb-3">
-                SILABA
+                SILABU
             </h1>
             <p class="text-base sm:text-lg md:text-xl font-semibold text-white/90 leading-snug mb-3">
-                Sistem Lapor Badung - Layanan Pengaduan Masyarakat Kabupaten Badung
+                Sistem Lapor Bupati - Layanan Pengaduan Masyarakat Kabupaten Badung
             </p>
             <p class="text-sm sm:text-base text-white/70 mb-8 leading-relaxed max-w-lg">
                 Platform transparan untuk melaporkan permasalahan infrastruktur, kebersihan, dan ketertiban umum di wilayah Kabupaten Badung.
@@ -107,16 +107,16 @@
 </section>
 
 {{-- ═══════════════════════════════════
-     TENTANG SILABA
+     TENTANG SILABU
 ════════════════════════════════════ --}}
 <section class="bg-white py-14 sm:py-16">
     <div class="max-w-7xl mx-auto px-5 sm:px-6">
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
 
             <div>
-                <h2 class="text-2xl sm:text-3xl font-bold text-gray-900 mb-4">Tentang SILABA</h2>
+                <h2 class="text-2xl sm:text-3xl font-bold text-gray-900 mb-4">Tentang SILABU</h2>
                 <p class="text-gray-600 text-sm sm:text-base leading-relaxed mb-4">
-                    SILABA (Sistem Lapor Badung) adalah platform digital yang dikembangkan oleh
+                    SILABU (Sistem Lapor Bupati) adalah platform digital yang dikembangkan oleh
                     Pemerintah Badung untuk memudahkan masyarakat dalam melaporkan permasalahan
                     di wilayah mereka.
                 </p>
@@ -255,7 +255,7 @@
                 </x-slot>
             </x-contact-card>
 
-            <x-contact-card label="Email" nilai="silaba@badungkab.go.id" href="mailto:silaba@badungkab.go.id">
+            <x-contact-card label="Email" nilai="silabu@badungkab.go.id" href="mailto:silabu@badungkab.go.id">
                 <x-slot name="ikon">
                     <svg class="w-5 h-5 text-primary-500 group-hover:text-white transition-colors duration-150"
                          fill="none" viewBox="0 0 24 24" aria-hidden="true">

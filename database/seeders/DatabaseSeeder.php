@@ -130,7 +130,7 @@ class DatabaseSeeder extends Seeder
             ['name' => 'Super Administrator', 'identifier' => 'admin_pusat',
              'identifier_type' => 'username', 'password' => $pass, 'role' => 'super_admin',
              'created_at' => $now, 'updated_at' => $now],
-            ['name' => 'Admin SILABA', 'identifier' => 'admin_silaba',
+            ['name' => 'Admin SILABU', 'identifier' => 'admin_silabu',
              'identifier_type' => 'username', 'password' => $pass, 'role' => 'admin',
              'created_at' => $now, 'updated_at' => $now],
         ]);
@@ -254,7 +254,7 @@ class DatabaseSeeder extends Seeder
             ],
             [
                 'name' => 'Voucher Kopi Rp 25.000', 'type' => 'F&B', 'pts' => 50,
-                'desc' => 'Berlaku di kedai kopi lokal Bali partner SILABA. Tunjukkan QR atau kode kepada barista.',
+                'desc' => 'Berlaku di kedai kopi lokal Bali partner SILABU. Tunjukkan QR atau kode kepada barista.',
                 'voucher_prefix' => 'FNB', 'voucher_format' => 'XXXX-XXXX', 'voucher_count' => 40,
                 'valid_months' => 3,
             ],
@@ -265,14 +265,14 @@ class DatabaseSeeder extends Seeder
                 'valid_months' => 6,
             ],
             [
-                'name' => 'Merchandise SILABA', 'type' => 'Merchandise', 'pts' => 75,
-                'desc' => 'Kaos, topi, atau tote bag eksklusif SILABA. Ambil di kantor SILABA (Gedung Pemkab Badung Lt. 2) Senin–Jumat 08.00–16.00 WITA.',
+                'name' => 'Merchandise SILABU', 'type' => 'Merchandise', 'pts' => 75,
+                'desc' => 'Kaos, topi, atau tote bag eksklusif SILABU. Ambil di kantor SILABU (Gedung Pemkab Badung Lt. 2) Senin–Jumat 08.00–16.00 WITA.',
                 'voucher_prefix' => 'MRC', 'voucher_format' => 'XXX-XXX', 'voucher_count' => 25,
                 'valid_months' => 1,
             ],
             [
                 'name' => 'Voucher Makan Rp 100.000', 'type' => 'F&B', 'pts' => 200,
-                'desc' => 'Berlaku di warung dan restoran lokal Bali partner SILABA. Tunjukkan kode kepada kasir.',
+                'desc' => 'Berlaku di warung dan restoran lokal Bali partner SILABU. Tunjukkan kode kepada kasir.',
                 'voucher_prefix' => 'FNB', 'voucher_format' => 'XXXX-XXXX', 'voucher_count' => 20,
                 'valid_months' => 3,
             ],
@@ -561,7 +561,7 @@ class DatabaseSeeder extends Seeder
         $reviewComments = [
             'Petugas sangat responsif dan cepat menangani masalah.',
             'Pelayanan memuaskan, laporan ditangani dengan baik.',
-            'Terima kasih SILABA, masalah di lingkungan kami sudah teratasi!',
+            'Terima kasih SILABU, masalah di lingkungan kami sudah teratasi!',
             'Cukup bagus, semoga bisa lebih cepat lagi ke depannya.',
             'Petugas ramah dan profesional.',
             null,

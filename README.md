@@ -1,4 +1,4 @@
-# SILABA - Sistem Lapor Badung
+# SILABU - Sistem Lapor Bupati
 
 [![Laravel Version](https://img.shields.io/badge/Laravel-13.x-red.svg)](https://laravel.com)
 [![Livewire Version](https://img.shields.io/badge/Livewire-4.x-f06292.svg)](https://livewire.laravel.com)
@@ -32,8 +32,8 @@ Follow these steps to set up the project locally:
 1. **Clone the repository:**
 
     ```bash
-    git clone https://github.com/juliarta99/silaba.git
-    cd silaba
+    git clone https://github.com/juliarta99/silabu.git
+    cd silabu
     ```
 
 2. **Install PHP dependencies:**
@@ -64,7 +64,7 @@ Follow these steps to set up the project locally:
     DB_CONNECTION=mysql
     DB_HOST=127.0.0.1
     DB_PORT=3306
-    DB_DATABASE=silaba
+    DB_DATABASE=silabu
     DB_USERNAME=root
     DB_PASSWORD=
     ```
