@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Daftar Akun SILABA')
+@section('title', 'Daftar Akun SILABU')
 
 @section('content')
     <livewire:auth.register-wizard />

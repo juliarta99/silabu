@@ -202,7 +202,7 @@ class MapController extends Controller
                 'Menampilkan laporan yang ditugaskan kepada Anda',
             ],
 
-            default => [route('home'), 'SILABA', 'Peta sebaran laporan'],
+            default => [route('home'), 'SILABU', 'Peta sebaran laporan'],
         };
     }
 }

@@ -1,5 +1,5 @@
 @extends('layouts.app')
-@section('title', 'Dashboard Eksekutif — SILABA')
+@section('title', 'Dashboard Eksekutif — SILABU')
 
 @section('content')
 
@@ -37,7 +37,7 @@ $periodLabel = $dateFrom && $dateTo
                     </svg>
                     Dashboard Eksekutif
                 </h1>
-                <p class="text-sm text-primary-200 mt-0.5">Kabupaten Badung — SILABA Analytics</p>
+                <p class="text-sm text-primary-200 mt-0.5">Kabupaten Badung — SILABU Analytics</p>
             </div>
             {{-- Profil Bupati --}}
             <div class="shrink-0 text-right bg-white/15 border border-white/25 rounded-2xl px-4 py-3">
@@ -402,7 +402,7 @@ $periodLabel = $dateFrom && $dateTo
                 <div>
                     <p class="text-sm text-blue-100">Total OPD Terdaftar</p>
                     <p class="text-4xl font-bold tabular-nums mt-0.5">{{ $totalOPD }}</p>
-                    <p class="text-xs text-blue-200 mt-1">Seluruh instansi terintegrasi dengan SILABA</p>
+                    <p class="text-xs text-blue-200 mt-1">Seluruh instansi terintegrasi dengan SILABU</p>
                 </div>
             </div>
             <div class="bg-success rounded-2xl p-6 text-white flex items-center gap-4">
