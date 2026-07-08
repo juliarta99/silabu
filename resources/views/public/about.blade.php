@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Tentang SILABA')
+@section('title', 'Tentang SILABU')
 
 @section('content')
 <div class="font-plus-jakarta-sans">
@@ -10,9 +10,9 @@
     ════════════════════════════════════ --}}
     <section class="bg-primary-500 text-white pt-36 pb-16 px-6 md:px-12 lg:px-24">
         <div class="max-w-6xl mx-auto">
-            <h1 class="text-3xl md:text-5xl font-bold mb-4">Tentang SILABA</h1>
+            <h1 class="text-3xl md:text-5xl font-bold mb-4">Tentang SILABU</h1>
             <p class="text-base md:text-lg text-primary-100 max-w-3xl leading-relaxed">
-                Sistem Lapor Badung — Platform Pengaduan Masyarakat yang Transparan dan Responsif
+                Sistem Lapor Bupati — Platform Pengaduan Masyarakat yang Transparan dan Responsif
             </p>
         </div>
     </section>
@@ -25,15 +25,15 @@
             <h2 class="text-2xl font-bold text-gray-900 mb-6">Latar Belakang</h2>
             <div class="text-gray-600 space-y-4 leading-relaxed text-sm md:text-base">
                 <p>
-                    Sebelum adanya SILABA, masyarakat Kabupaten Badung menggunakan berbagai kanal terpisah
+                    Sebelum adanya SILABU, masyarakat Kabupaten Badung menggunakan berbagai kanal terpisah
                     untuk menyampaikan pengaduan, termasuk kontak Bupati Badung. Sistem yang terfragmentasi
                     ini menyebabkan beberapa kendala seperti duplikasi laporan, sulitnya pelacakan status,
                     dan kurangnya transparansi dalam penanganan.
                 </p>
                 <p>
-                    SILABA hadir sebagai solusi terpadu untuk mengatasi permasalahan tersebut. Platform ini
+                    SILABU hadir sebagai solusi terpadu untuk mengatasi permasalahan tersebut. Platform ini
                     mengintegrasikan seluruh proses pengaduan masyarakat dalam satu sistem yang terstruktur,
-                    transparan, dan mudah diakses. Dengan SILABA, setiap laporan dapat dilacak secara
+                    transparan, dan mudah diakses. Dengan SILABU, setiap laporan dapat dilacak secara
                     real-time, penanganan menjadi lebih terkoordinasi antar OPD, dan masyarakat mendapatkan
                     kepastian waktu penyelesaian.
                 </p>
@@ -103,7 +103,7 @@
     <section class="py-16 px-6 md:px-12 lg:px-24 bg-white">
         <div class="max-w-6xl mx-auto">
             <div class="text-center mb-12 md:mb-16">
-                <h2 class="text-2xl font-bold text-gray-900 mb-2">Alur Kerja SILABA</h2>
+                <h2 class="text-2xl font-bold text-gray-900 mb-2">Alur Kerja SILABU</h2>
                 <p class="text-sm text-gray-500">Proses penanganan laporan dari pengajuan hingga penyelesaian</p>
             </div>
 
@@ -160,7 +160,7 @@
         <div class="max-w-6xl mx-auto">
             <div class="text-center mb-10">
                 <h2 class="text-2xl font-bold text-gray-900 mb-2">OPD Terlibat</h2>
-                <p class="text-sm text-gray-500">Organisasi Perangkat Daerah yang berperan dalam SILABA</p>
+                <p class="text-sm text-gray-500">Organisasi Perangkat Daerah yang berperan dalam SILABU</p>
             </div>
 
             @php
@@ -201,7 +201,7 @@
     <section class="py-16 px-6 md:px-12 lg:px-24 bg-white">
         <div class="max-w-6xl mx-auto">
             <div class="text-center mb-12">
-                <h2 class="text-2xl font-bold text-gray-900 mb-2">Statistik SILABA</h2>
+                <h2 class="text-2xl font-bold text-gray-900 mb-2">Statistik SILABU</h2>
                 <p class="text-sm text-gray-500">Data agregat kinerja sistem hingga saat ini</p>
             </div>
 
@@ -251,8 +251,8 @@
     <section class="py-16 px-6 md:px-12 lg:px-24 bg-primary-500 text-white">
         <div class="max-w-6xl mx-auto">
             <div class="text-center mb-12">
-                <h2 class="text-2xl font-bold mb-2">Manfaat SILABA</h2>
-                <p class="text-sm text-primary-100">Keuntungan menggunakan platform SILABA untuk masyarakat Badung</p>
+                <h2 class="text-2xl font-bold mb-2">Manfaat SILABU</h2>
+                <p class="text-sm text-primary-100">Keuntungan menggunakan platform SILABU untuk masyarakat Badung</p>
             </div>
 
             @php

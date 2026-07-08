@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Profil Supervisor — SILABA')
+@section('title', 'Profil Supervisor — SILABU')
 
 @section('content')
 {{-- Data supervisor: nama, NIP, jabatan, OPD --}}

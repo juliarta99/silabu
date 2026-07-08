@@ -1,5 +1,5 @@
 @extends('layouts.app')
-@section('title', 'Tiket Reward — SILABA')
+@section('title', 'Tiket Reward — SILABU')
 
 @section('content')
 <div class="bg-gray-10 min-h-[calc(100vh-68px)] py-16">
@@ -162,7 +162,7 @@
                     'Tidak dapat ditukarkan dengan uang tunai',
                     'Tidak dapat digabungkan dengan promo lain',
                     'Tunjukkan kode atau QR sebelum bertransaksi',
-                    'SILABA tidak bertanggung jawab atas kode yang hilang atau disalahgunakan',
+                    'SILABU tidak bertanggung jawab atas kode yang hilang atau disalahgunakan',
                 ] as $item)
                 <li class="flex items-start gap-2 text-xs text-gray-500">
                     <span class="w-1.5 h-1.5 rounded-full bg-primary-400 shrink-0 mt-1.5"></span>
@@ -179,7 +179,7 @@
             </svg>
             <p class="text-xs text-blue-700 leading-relaxed">
                 <span class="font-semibold">Butuh bantuan?</span>
-                Hubungi <a href="mailto:support@silaba.badung.go.id" class="underline font-medium">support@silaba.badung.go.id</a>
+                Hubungi <a href="mailto:support@silabu.badung.go.id" class="underline font-medium">support@silabu.badung.go.id</a>
                 atau WhatsApp 0811-3888-9999 dengan menyebutkan nomor tiket
                 <span class="font-bold">RWD-{{ str_pad($rewardClaim->id, 4, '0', STR_PAD_LEFT) }}</span>
             </p>

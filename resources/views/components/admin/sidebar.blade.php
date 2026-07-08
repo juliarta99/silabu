@@ -10,7 +10,7 @@
                     <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
                 </svg>
             </div>
-            <span class="font-bold text-lg tracking-wide">SILABA Admin</span>
+            <span class="font-bold text-lg tracking-wide">SILABU Admin</span>
         </div>
         <button @click="sidebarOpen = true" class="p-2 bg-white/10 rounded-lg hover:bg-white/20 transition-colors">
             <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -44,7 +44,7 @@
             </div>
             <div>
                 <h2 class="font-bold text-lg leading-tight tracking-wide">Admin Sistem</h2>
-                <p class="text-xs text-primary-100 font-medium tracking-wider">SILABA</p>
+                <p class="text-xs text-primary-100 font-medium tracking-wider">SILABU</p>
             </div>
         </div>
 
@@ -176,7 +176,7 @@
                     </svg>
                 </div>
                 <h3 class="text-xl font-bold text-gray-900 mb-2">Konfirmasi Keluar</h3>
-                <p class="text-sm text-gray-500 mb-6">Apakah Anda yakin ingin keluar dari sistem SILABA?</p>
+                <p class="text-sm text-gray-500 mb-6">Apakah Anda yakin ingin keluar dari sistem SILABU?</p>
                 
                 <div class="flex gap-3">
                     {{-- Tombol Batal menutup modal --}}

@@ -1,6 +1,6 @@
 {{--
     Card fitur kecil — ikon + judul + deskripsi.
-    Dipakai di section "Tentang SILABA" dan halaman about.
+    Dipakai di section "Tentang SILABU" dan halaman about.
 
     Props:
     @prop string $judul  Judul fitur
