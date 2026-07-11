@@ -1,6 +1,6 @@
 {{--
-    resources/views/livewire/report/create-report-wizard.blade.php
-    
+    resources/views/livewire/report/create-report-wizard.blade.php (WIREFRAME)
+
     ARSITEKTUR ALPINE:
     - Tidak ada nested x-data
     - Map        → window.reportMap()   pada div#map-wrapper (wire:ignore)
@@ -73,9 +73,6 @@ window.srSelect = window.srSelect || function ({ items, wireKey, initial }) {
    Dipanggil: x-data="reportMap()"  pada div#map-wrapper
    wire:ignore wajib ada pada wrapper-nya
 ───────────────────────────────────────────────────────────── */
-/* ─────────────────────────────────────────────────────────────
-   reportMap  — Leaflet map Alpine component
-───────────────────────────────────────────────────────────── */
 window.reportMap = window.reportMap || function () {
     return {
         locationText: '',
@@ -87,12 +84,8 @@ window.reportMap = window.reportMap || function () {
         DEFAULT_LNG:  115.1667,
 
         init() {
-            // FIX 1: Sinkronisasi nilai awal dari Livewire ke input Alpine saat halaman dimuat
             this.locationText = this.$wire.location || '';
-            
             this.$nextTick(() => this.initMap());
-
-            // Pantau perubahan step dari Livewire, agar map langsung dirender saat masuk Step 2
             if (this.$wire) {
                 this.$watch('$wire.step', () => {
                     this.$nextTick(() => this.initMap());
@@ -102,30 +95,24 @@ window.reportMap = window.reportMap || function () {
 
         initMap() {
             const el = document.getElementById('report-map');
-            if (!el) return; // Belum masuk ke Step 2 (DOM belum ada)
+            if (!el) return;
 
-            // FIX 1: Cegah re-inisialisasi jika Map sudah ada.
             if (el._leaflet_id) {
-                // Recovery instance map dari DOM jika Alpine state kereset oleh Livewire
                 if (!this._map && el.__x_map) {
                     this._map = el.__x_map;
                     this._marker = el.__x_marker;
                 }
-                // Refresh ukuran peta agar tidak glitch/blank
                 if (this._map) this._map.invalidateSize();
                 return;
             }
 
             const doInit = () => {
-                // Cegah double eksekusi akibat event onload ganda
                 if (el._leaflet_id) return;
 
                 const lat = this.$wire.latitude  ? parseFloat(this.$wire.latitude)  : this.DEFAULT_LAT;
                 const lng = this.$wire.longitude ? parseFloat(this.$wire.longitude) : this.DEFAULT_LNG;
 
                 this._map = L.map(el).setView([lat, lng], 13);
-                
-                // Simpan instance map secara aman ke elemen DOM
                 el.__x_map = this._map; 
 
                 L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
@@ -143,7 +130,6 @@ window.reportMap = window.reportMap || function () {
                 });
             };
 
-            // FIX 2: Cegah penambahan tag <script> berkali-kali
             if (typeof L === 'undefined') {
                 if (!document.getElementById('leaflet-script-tag')) {
                     const s = document.createElement('script');
@@ -154,7 +140,6 @@ window.reportMap = window.reportMap || function () {
                     s.onload = doInit;
                     document.head.appendChild(s);
                 } else {
-                    // Script sudah ditambahkan tapi masih proses loading, antrikan callback
                     document.getElementById('leaflet-script-tag').addEventListener('load', doInit);
                 }
             } else {
@@ -168,8 +153,6 @@ window.reportMap = window.reportMap || function () {
                 return; 
             }
             this._marker = L.marker([lat, lng], { draggable: true }).addTo(this._map);
-            
-            // Backup marker ke DOM
             const el = document.getElementById('report-map');
             if (el) el.__x_marker = this._marker;
 
@@ -193,9 +176,7 @@ window.reportMap = window.reportMap || function () {
                 );
                 const d = await r.json();
                 if (d?.display_name) {
-                    // FIX 2: Update variabel Alpine agar teks di input berubah secara visual
                     this.locationText = d.display_name; 
-                    
                     this.$wire.set('location', d.display_name);
                     window.dispatchEvent(new CustomEvent('location-updated', { detail: d.display_name }));
                 }
@@ -238,133 +219,126 @@ window.reportMap = window.reportMap || function () {
 <div
     x-data="reportMap()"
     x-init="init()"
-    class="bg-gray-10 min-h-[calc(100vh-68px)] pb-12 pt-32 px-4 sm:px-6"
+    class="bg-gray-100 min-h-[calc(100vh-68px)] pb-12 pt-32 px-4 sm:px-6"
 >
     <div class="max-w-2xl mx-auto">
 
-        {{-- ── Heading ── --}}
+        {{-- ── Heading (WIREFRAME) — tetap beda untuk guest vs auth ── --}}
         <div class="text-center mb-7">
             @guest
-                <h1 class="text-2xl sm:text-3xl font-bold text-gray-900">Pengajuan Laporan Tamu</h1>
-                <p class="text-sm text-gray-500 mt-1.5">Laporan untuk wisatawan atau pengunjung tanpa akun</p>
+                <div class="h-7 sm:h-8 w-64 bg-gray-300 rounded mx-auto mb-2"></div>
+                <div class="h-3 w-72 bg-gray-200 rounded mx-auto"></div>
             @endguest
             @auth
-                <h1 class="text-2xl sm:text-3xl font-bold text-gray-900">Buat Laporan Baru</h1>
-                <p class="text-sm text-gray-500 mt-1.5">Laporkan masalah yang Anda temukan di wilayah Kabupaten Badung</p>
+                <div class="h-7 sm:h-8 w-56 bg-gray-300 rounded mx-auto mb-2"></div>
+                <div class="h-3 w-80 bg-gray-200 rounded mx-auto"></div>
             @endauth
         </div>
 
-        {{-- ── Stepper (GUEST ONLY) ── --}}
+        {{-- ── Stepper (GUEST ONLY) — WIREFRAME ── --}}
         @guest
         <div class="flex items-center gap-3 justify-center mb-7">
             <div class="flex items-center gap-2.5">
                 @if ($step > 1)
-                    <span class="w-8 h-8 rounded-full bg-success text-white flex items-center justify-center shrink-0">
+                    <span class="w-8 h-8 rounded-full bg-gray-400 text-white flex items-center justify-center shrink-0">
                         <svg class="w-4 h-4" fill="none" viewBox="0 0 16 16">
                             <path d="M3 8l3.5 3.5L13 5" stroke="currentColor" stroke-width="2"
                                   stroke-linecap="round" stroke-linejoin="round"/>
                         </svg>
                     </span>
                 @else
-                    <span class="w-8 h-8 rounded-full bg-primary-500 text-white text-sm font-bold
+                    <span class="w-8 h-8 rounded-full bg-gray-300 text-white text-sm font-bold
                                  flex items-center justify-center shrink-0">1</span>
                 @endif
-                <span class="text-sm font-medium {{ $step === 1 ? 'font-semibold text-gray-900' : 'text-gray-500' }}">
-                    Data Pelapor
-                </span>
+                <div class="h-3 w-20 bg-gray-200 rounded"></div>
             </div>
 
-            <div class="w-14 sm:w-20 h-px {{ $step > 1 ? 'bg-primary-500' : 'bg-gray-200' }}"></div>
+            <div class="w-14 sm:w-20 h-px {{ $step > 1 ? 'bg-gray-400' : 'bg-gray-200' }}"></div>
 
             <div class="flex items-center gap-2.5">
                 <span class="w-8 h-8 rounded-full text-sm font-bold flex items-center justify-center shrink-0
-                             {{ $step === 2 ? 'bg-primary-500 text-white' : 'bg-gray-100 text-gray-400' }}">
+                             {{ $step === 2 ? 'bg-gray-300 text-white' : 'bg-gray-100 text-gray-400' }}">
                     2
                 </span>
-                <span class="text-sm font-medium {{ $step === 2 ? 'font-semibold text-gray-900' : 'text-gray-400' }}">
-                    Detail Laporan
-                </span>
+                <div class="h-3 w-24 bg-gray-200 rounded"></div>
             </div>
         </div>
 
-        {{-- Banner catatan tamu --}}
-        <div class="flex items-start gap-3 px-4 py-3.5 rounded-xl bg-blue-50 border border-blue-100 mb-6">
-            <svg class="w-5 h-5 text-blue-500 shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" aria-hidden="true">
+        {{-- Banner catatan tamu (WIREFRAME) --}}
+        <div class="flex items-start gap-3 px-4 py-3.5 rounded-xl bg-gray-100 border border-gray-300 mb-6">
+            <svg class="w-5 h-5 text-gray-400 shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" aria-hidden="true">
                 <path d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
                       stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
             </svg>
-            <p class="text-sm text-blue-700 leading-relaxed">
-                <span class="font-semibold">Catatan:</span>
-                Sebagai tamu, fitur pelacakan laporan Anda terbatas. Untuk akses penuh, silakan
-                <a href="{{ route('register') }}"
-                   class="font-semibold underline hover:text-blue-900 transition-colors">daftar akun</a>
-                menggunakan NIK.
-            </p>
+            <div class="flex flex-col gap-1.5 flex-1">
+                <div class="h-3 w-full bg-gray-200 rounded"></div>
+                <div class="h-3 w-2/3 bg-gray-200 rounded"></div>
+            </div>
         </div>
         @endguest
 
-        {{-- Banner akun terverifikasi (AUTH) --}}
+        {{-- Banner akun terverifikasi (AUTH) — WIREFRAME --}}
         @auth
-        <div class="flex items-start gap-3 px-5 py-4 rounded-xl bg-green-50 border border-green-100 mb-6">
-            <svg class="w-5 h-5 text-success shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" aria-hidden="true">
+        <div class="flex items-start gap-3 px-5 py-4 rounded-xl bg-gray-100 border border-gray-300 mb-6">
+            <svg class="w-5 h-5 text-gray-400 shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" aria-hidden="true">
                 <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"
                       stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
             </svg>
-            <p class="text-sm text-green-800 leading-relaxed">
-                <span class="font-semibold">Akun Terverifikasi:</span>
-                Sebagai warga terverifikasi, Anda mendapatkan pelacakan real-time, notifikasi
-                WhatsApp, dan poin reward untuk setiap laporan terverifikasi.
-            </p>
+            <div class="flex flex-col gap-1.5 flex-1">
+                <div class="h-3 w-40 bg-gray-300 rounded"></div>
+                <div class="h-3 w-full bg-gray-200 rounded"></div>
+                <div class="h-3 w-2/3 bg-gray-200 rounded"></div>
+            </div>
         </div>
         @endauth
 
         {{-- ════════════════════════════════════════════════════════
-             STEP 1 — DATA PELAPOR (GUEST ONLY)
+             STEP 1 — DATA PELAPOR (GUEST ONLY) — WIREFRAME
          ════════════════════════════════════════════════════════ --}}
         @if ($step === 1)
-        <div class="bg-white rounded-2xl border border-gray-100 shadow-sm p-6 sm:p-8">
-            <h2 class="text-lg font-bold text-gray-900 mb-5">Data Pelapor</h2>
+        <div class="bg-white rounded-2xl border border-gray-200 shadow-sm p-6 sm:p-8">
+            <div class="h-5 w-32 bg-gray-300 rounded mb-5"></div>
 
             <div class="space-y-5">
 
                 <div>
                     <label for="guestName" class="block text-sm font-medium text-gray-900 mb-2">
-                        Nama Pelapor <span class="text-error">*</span>
+                        Nama Pelapor <span class="text-gray-400">*</span>
                     </label>
                     <input
                         type="text" id="guestName"
                         wire:model="guestName"
                         placeholder="Masukkan nama Anda"
                         autofocus
-                        class="w-full px-4 py-3 rounded-lg border border-gray-200 bg-gray-10
+                        class="w-full px-4 py-3 rounded-lg border border-gray-300 bg-gray-100
                                text-gray-900 placeholder-gray-400 focus:bg-white
-                               focus:ring-2 focus:ring-primary-500 focus:border-primary-500
+                               focus:ring-2 focus:ring-gray-400 focus:border-gray-400
                                outline-none transition-all"
                     >
                     @error('guestName')
-                        <p class="mt-1.5 text-xs text-error">{{ $message }}</p>
+                        <p class="mt-1.5 text-xs text-gray-400">{{ $message }}</p>
                     @enderror
                 </div>
 
                 <div>
                     <label for="guestPhone" class="block text-sm font-medium text-gray-900 mb-2">
-                        Nomor Kontak (WhatsApp) <span class="text-error">*</span>
+                        Nomor Kontak (WhatsApp) <span class="text-gray-400">*</span>
                     </label>
                     <input
                         type="tel" id="guestPhone"
                         wire:model="guestPhone"
                         placeholder="08123456789"
                         inputmode="numeric"
-                        class="w-full px-4 py-3 rounded-lg border border-gray-200 bg-gray-10
+                        class="w-full px-4 py-3 rounded-lg border border-gray-300 bg-gray-100
                                text-gray-900 placeholder-gray-400 focus:bg-white
-                               focus:ring-2 focus:ring-primary-500 focus:border-primary-500
+                               focus:ring-2 focus:ring-gray-400 focus:border-gray-400
                                outline-none transition-all"
                     >
                     <p class="mt-1.5 text-xs text-gray-400">
                         Nomor WhatsApp untuk menerima detail laporan dan update status
                     </p>
                     @error('guestPhone')
-                        <p class="mt-1.5 text-xs text-error">{{ $message }}</p>
+                        <p class="mt-1.5 text-xs text-gray-400">{{ $message }}</p>
                     @enderror
                 </div>
 
@@ -373,11 +347,11 @@ window.reportMap = window.reportMap || function () {
                     wire:click="nextStep"
                     wire:loading.attr="disabled"
                     wire:target="nextStep"
-                    class="w-full flex items-center justify-center gap-2 bg-primary-500 hover:bg-primary-700
+                    class="w-full flex items-center justify-center gap-2 bg-gray-300 hover:bg-gray-400
                            disabled:opacity-60 text-white py-3 rounded-lg font-semibold text-sm
                            transition-all active:scale-[.98] shadow-sm"
                 >
-                    <span wire:loading.remove wire:target="nextStep">Lanjutkan</span>
+                    <span wire:loading.remove wire:target="nextStep">[ Lanjutkan ]</span>
                     <span wire:loading wire:target="nextStep" class="flex items-center gap-2">
                         <svg class="w-4 h-4 animate-spin" fill="none" viewBox="0 0 24 24" aria-hidden="true">
                             <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"/>
@@ -392,12 +366,12 @@ window.reportMap = window.reportMap || function () {
         @endif
 
         {{-- ════════════════════════════════════════════════════════
-             STEP 2 — DETAIL LAPORAN (AUTH langsung, GUEST step 2)
+             STEP 2 — DETAIL LAPORAN (AUTH langsung, GUEST step 2) — WIREFRAME
          ════════════════════════════════════════════════════════ --}}
         @if ($step === 2)
-        <div class="bg-white rounded-2xl border border-gray-100 shadow-sm p-6 sm:p-8">
+        <div class="bg-white rounded-2xl border border-gray-200 shadow-sm p-6 sm:p-8">
             @guest
-                <h2 class="text-lg font-bold text-gray-900 mb-5">Detail Laporan</h2>
+                <div class="h-5 w-36 bg-gray-300 rounded mb-5"></div>
             @endguest
 
             <div class="space-y-6">
@@ -413,15 +387,15 @@ window.reportMap = window.reportMap || function () {
                 class="relative"
             >
                 <label class="block text-sm font-medium text-gray-900 mb-2">
-                    Kategori Masalah <span class="text-error">*</span>
+                    Kategori Masalah <span class="text-gray-400">*</span>
                 </label>
 
                 <button type="button" @click="toggle()"
                         class="w-full px-4 py-3 rounded-lg border text-left flex items-center justify-between gap-2
                                transition-all outline-none text-sm"
                         :class="isOpen
-                            ? 'border-primary-500 ring-2 ring-primary-500 bg-white'
-                            : 'border-gray-200 bg-gray-10 hover:border-gray-300'">
+                            ? 'border-gray-400 ring-2 ring-gray-400 bg-white'
+                            : 'border-gray-300 bg-gray-100 hover:border-gray-400'">
                     <span class="truncate"
                           :class="selectedLabel ? 'text-gray-900' : 'text-gray-400'"
                           x-text="selectedLabel || 'Pilih kategori masalah'"></span>
@@ -446,9 +420,9 @@ window.reportMap = window.reportMap || function () {
                      x-transition:leave="transition ease-in duration-100"
                      x-transition:leave-start="opacity-100 translate-y-0"
                      x-transition:leave-end="opacity-0 -translate-y-1"
-                     class="absolute z-30 w-full mt-1 bg-white border border-gray-200 rounded-xl shadow-lg overflow-hidden"
+                     class="absolute z-30 w-full mt-1 bg-white border border-gray-300 rounded-xl shadow-lg overflow-hidden"
                      style="display:none;">
-                    <div class="p-2 border-b border-gray-100">
+                    <div class="p-2 border-b border-gray-200">
                         <div class="relative">
                             <svg class="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400"
                                  fill="none" viewBox="0 0 16 16">
@@ -456,9 +430,9 @@ window.reportMap = window.reportMap || function () {
                                 <path d="M10 10l3 3" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
                             </svg>
                             <input type="text" x-model="search"
-                                   class="sr-search w-full pl-9 pr-3 py-2 text-sm rounded-lg border border-gray-200
-                                          focus:border-primary-500 focus:ring-1 focus:ring-primary-500
-                                          outline-none bg-gray-10 focus:bg-white transition-all"
+                                   class="sr-search w-full pl-9 pr-3 py-2 text-sm rounded-lg border border-gray-300
+                                          focus:border-gray-400 focus:ring-1 focus:ring-gray-400
+                                          outline-none bg-gray-100 focus:bg-white transition-all"
                                    placeholder="Cari kategori..."
                                    @keydown.escape="isOpen = false">
                         </div>
@@ -467,9 +441,9 @@ window.reportMap = window.reportMap || function () {
                         <template x-for="item in filtered" :key="item.id">
                             <li @click="pick(item)"
                                 class="flex items-center gap-2.5 px-4 py-2.5 text-sm cursor-pointer transition-colors"
-                                :class="selected === item.id ? 'bg-primary-50 text-primary-600 font-semibold' : 'text-gray-700 hover:bg-gray-10'">
+                                :class="selected === item.id ? 'bg-gray-100 text-gray-700 font-semibold' : 'text-gray-700 hover:bg-gray-50'">
                                 <svg class="w-4 h-4 shrink-0"
-                                     :class="selected === item.id ? 'text-primary-500 opacity-100' : 'opacity-0'"
+                                     :class="selected === item.id ? 'text-gray-400 opacity-100' : 'opacity-0'"
                                      fill="none" viewBox="0 0 16 16">
                                     <path d="M3 8l3.5 3.5L13 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
                                 </svg>
@@ -482,61 +456,60 @@ window.reportMap = window.reportMap || function () {
                     </ul>
                 </div>
 
-                @error('categoryId') <p class="mt-1.5 text-xs text-error">{{ $message }}</p> @enderror
+                @error('categoryId') <p class="mt-1.5 text-xs text-gray-400">{{ $message }}</p> @enderror
             </div>
 
                 {{-- Judul --}}
                 <div>
                     <label for="title" class="block text-sm font-medium text-gray-900 mb-2">
-                        Judul Laporan <span class="text-error">*</span>
+                        Judul Laporan <span class="text-gray-400">*</span>
                     </label>
                     <input
                         type="text" id="title" wire:model="title"
                         placeholder="Contoh: Jalan berlubang di Jalan Sunset Road"
-                        class="w-full px-4 py-3 rounded-lg border border-gray-200 bg-gray-10
+                        class="w-full px-4 py-3 rounded-lg border border-gray-300 bg-gray-100
                                text-gray-900 placeholder-gray-400 focus:bg-white
-                               focus:ring-2 focus:ring-primary-500 focus:border-primary-500
+                               focus:ring-2 focus:ring-gray-400 focus:border-gray-400
                                outline-none transition-all"
                     >
                     @error('title')
-                        <p class="mt-1.5 text-xs text-error">{{ $message }}</p>
+                        <p class="mt-1.5 text-xs text-gray-400">{{ $message }}</p>
                     @enderror
                 </div>
 
                 {{-- Deskripsi --}}
                 <div>
                     <label for="description" class="block text-sm font-medium text-gray-900 mb-2">
-                        Deskripsi Kejadian <span class="text-error">*</span>
+                        Deskripsi Kejadian <span class="text-gray-400">*</span>
                     </label>
                     <textarea
                         id="description" wire:model="description" rows="4"
                         placeholder="Jelaskan masalah secara detail (minimal 20 karakter)"
-                        class="w-full px-4 py-3 rounded-lg border border-gray-200 bg-gray-10
+                        class="w-full px-4 py-3 rounded-lg border border-gray-300 bg-gray-100
                                text-gray-900 placeholder-gray-400 resize-none focus:bg-white
-                               focus:ring-2 focus:ring-primary-500 focus:border-primary-500
+                               focus:ring-2 focus:ring-gray-400 focus:border-gray-400
                                outline-none transition-all"
                     ></textarea>
                     @error('description')
-                        <p class="mt-1.5 text-xs text-error">{{ $message }}</p>
+                        <p class="mt-1.5 text-xs text-gray-400">{{ $message }}</p>
                     @enderror
                 </div>
 
-                {{-- ── Lokasi + Leaflet ── --}}
+                {{-- ── Lokasi + Leaflet (WIREFRAME) ── --}}
                 <div>
                     <label class="block text-sm font-medium text-gray-900 mb-2">
-                        Lokasi Kejadian <span class="text-error">*</span>
+                        Lokasi Kejadian <span class="text-gray-400">*</span>
                     </label>
 
-                    {{-- Input + tombol lokasi saat ini --}}
                     <div class="flex flex-col sm:flex-row gap-2.5 mb-2">
                         <input
                             type="text"
                             x-model="locationText"
                             @input="$wire.set('location', $event.target.value)"
                             placeholder="Alamat atau koordinat lokasi"
-                            class="flex-1 px-4 py-3 rounded-lg border border-gray-200 bg-gray-10
+                            class="flex-1 px-4 py-3 rounded-lg border border-gray-300 bg-gray-100
                                    text-gray-900 placeholder-gray-400 focus:bg-white
-                                   focus:ring-2 focus:ring-primary-500 focus:border-primary-500
+                                   focus:ring-2 focus:ring-gray-400 focus:border-gray-400
                                    outline-none transition-all"
                         >
                         <button
@@ -544,8 +517,8 @@ window.reportMap = window.reportMap || function () {
                             @click="useCurrentLocation()"
                             :disabled="locating"
                             class="flex items-center justify-center gap-2 px-4 py-3 rounded-lg
-                                   bg-secondary-500 hover:bg-secondary-700 disabled:opacity-60
-                                   text-gray-900 text-sm font-semibold whitespace-nowrap
+                                   bg-gray-200 hover:bg-gray-300 disabled:opacity-60
+                                   text-gray-700 text-sm font-semibold whitespace-nowrap
                                    transition-colors shrink-0"
                         >
                             <template x-if="!locating">
@@ -567,9 +540,8 @@ window.reportMap = window.reportMap || function () {
                         </button>
                     </div>
 
-                    {{-- Error geolocation --}}
                     <p x-show="geoError" x-text="geoError"
-                       class="text-xs text-error mb-2" style="display:none;"></p>
+                       class="text-xs text-gray-400 mb-2" style="display:none;"></p>
 
                     @auth
                     <p class="text-xs text-gray-400 mb-3">
@@ -577,8 +549,8 @@ window.reportMap = window.reportMap || function () {
                     </p>
                     @endauth
 
-                    {{-- --- FIX 3: Wrapper diberi wire:ignore agar tidak hancur saat re-render Livewire --- --}}
-                    <div wire:ignore class="rounded-xl overflow-hidden border border-gray-200 mb-2"
+                    {{-- Map wrapper — placeholder visual di atas peta asli tetap dipertahankan sebagai fungsi --}}
+                    <div wire:ignore class="relative rounded-xl overflow-hidden border border-gray-300 mb-2 bg-gray-200"
                          style="height: 280px; z-index: 0;">
                         <div id="report-map" class="w-full h-full"></div>
                     </div>
@@ -587,23 +559,23 @@ window.reportMap = window.reportMap || function () {
                     </p>
 
                     @error('location')
-                        <p class="mt-1.5 text-xs text-error">{{ $message }}</p>
+                        <p class="mt-1.5 text-xs text-gray-400">{{ $message }}</p>
                     @enderror
                     @error('latitude')
-                        <p class="mt-1.5 text-xs text-error">{{ $message }}</p>
+                        <p class="mt-1.5 text-xs text-gray-400">{{ $message }}</p>
                     @enderror
                 </div>
 
                 {{-- Kecamatan --}}
                 <div>
                     <label for="districtId" class="block text-sm font-medium text-gray-900 mb-2">
-                        Kecamatan <span class="text-error">*</span>
+                        Kecamatan <span class="text-gray-400">*</span>
                     </label>
                     <select
                         id="districtId" wire:model="districtId"
-                        class="w-full px-4 py-3 rounded-lg border border-gray-200 bg-gray-10
-                               text-gray-900 focus:bg-white focus:ring-2 focus:ring-primary-500
-                               focus:border-primary-500 outline-none transition-all"
+                        class="w-full px-4 py-3 rounded-lg border border-gray-300 bg-gray-100
+                               text-gray-900 focus:bg-white focus:ring-2 focus:ring-gray-400
+                               focus:border-gray-400 outline-none transition-all"
                     >
                         <option value="" disabled selected>Pilih kecamatan</option>
                         @foreach ($districts as $d)
@@ -611,15 +583,15 @@ window.reportMap = window.reportMap || function () {
                         @endforeach
                     </select>
                     @error('districtId')
-                        <p class="mt-1.5 text-xs text-error">{{ $message }}</p>
+                        <p class="mt-1.5 text-xs text-gray-400">{{ $message }}</p>
                     @enderror
                 </div>
 
-                {{-- Foto/Video Bukti --}}
+                {{-- Foto/Video Bukti (WIREFRAME) --}}
                 <div>
                     <label class="block text-sm font-medium text-gray-900 mb-2">
                         Foto/Video Bukti
-                        @auth <span class="text-error">*</span>
+                        @auth <span class="text-gray-400">*</span>
                                <span class="text-gray-400 font-normal">(Maks. 5 file)</span>
                         @endauth
                         @guest <span class="text-gray-400 font-normal">(Opsional, maks. 5 file)</span>
@@ -627,12 +599,9 @@ window.reportMap = window.reportMap || function () {
                     </label>
 
                     @auth
-                    <div class="px-4 py-3 rounded-lg bg-blue-50 border border-blue-100 mb-3">
-                        <p class="text-xs text-blue-700 leading-relaxed">
-                            <span class="font-semibold">AI Analysis:</span>
-                            Sistem akan otomatis menganalisis foto untuk mengidentifikasi kategori
-                            dan memberikan tag spesifik masalah (contoh: jalan rusak, lubang aspal, sampah, dll).
-                        </p>
+                    <div class="px-4 py-3 rounded-lg bg-gray-100 border border-gray-300 mb-3">
+                        <div class="h-3 w-24 bg-gray-300 rounded mb-1.5"></div>
+                        <div class="h-3 w-full bg-gray-200 rounded"></div>
                     </div>
                     @endauth
 
@@ -643,8 +612,8 @@ window.reportMap = window.reportMap || function () {
                        @dragleave.prevent="dragging = false"
                        @drop.prevent="dragging = false"
                        :class="dragging 
-                            ? 'border-primary-400 bg-primary-50'
-                            : 'border-gray-200 bg-white hover:border-gray-300'"
+                            ? 'border-gray-400 bg-gray-100'
+                            : 'border-gray-300 bg-white hover:border-gray-400'"
                         class="flex flex-col items-center justify-center gap-2 py-10 px-6 rounded-xl
                                border-2 border-dashed cursor-pointer transition-colors"
                     >
@@ -653,10 +622,10 @@ window.reportMap = window.reportMap || function () {
                                   stroke="currentColor" stroke-width="1.75" stroke-linecap="round"
                                   stroke-linejoin="round"/>
                         </svg>
-                        <p class="text-sm text-gray-600 text-center">Klik untuk upload atau drag and drop</p>
+                        <p class="text-sm text-gray-500 text-center">Klik untuk upload atau drag and drop</p>
                         <p class="text-xs text-gray-400">PNG, JPG, MP4 (max. 5MB per file)</p>
-                        <span class="mt-1 px-4 py-2 rounded-lg bg-gray-10 text-gray-700 text-sm font-medium">
-                            Pilih File
+                        <span class="mt-1 px-4 py-2 rounded-lg bg-gray-100 text-gray-500 text-sm font-medium">
+                            [ Pilih File ]
                         </span>
                         <input
                             type="file" id="evidenceFiles"
@@ -670,20 +639,18 @@ window.reportMap = window.reportMap || function () {
                     @if (count($evidenceFiles) > 0)
                     <div class="grid grid-cols-3 sm:grid-cols-5 gap-3 mt-4">
                         @foreach ($evidenceFiles as $index => $f)
-                        <div class="relative aspect-square rounded-xl overflow-hidden bg-gray-100 border border-gray-200 group">
+                        <div class="relative aspect-square rounded-xl overflow-hidden bg-gray-200 border border-gray-300 group">
                             
-                            {{-- Bedakan preview Image vs Video --}}
                             @if(str_starts_with($f->getMimeType(), 'video/'))
                                 <video src="{{ $f->temporaryUrl() }}" class="w-full h-full object-cover" autoplay muted loop></video>
                             @else
                                 <img src="{{ $f->temporaryUrl() }}" class="w-full h-full object-cover" alt="Preview">
                             @endif
 
-                            {{-- Tombol Hapus (Muncul saat hover) --}}
                             <button 
                                 type="button" 
                                 wire:click="removeEvidence({{ $index }})"
-                                class="absolute top-1.5 right-1.5 bg-red-500/90 hover:bg-red-600 text-white rounded-full p-1.5 opacity-0 group-hover:opacity-100 transition-all shadow-sm backdrop-blur-sm z-10 scale-90 group-hover:scale-100"
+                                class="absolute top-1.5 right-1.5 bg-gray-500/90 hover:bg-gray-600 text-white rounded-full p-1.5 opacity-0 group-hover:opacity-100 transition-all shadow-sm backdrop-blur-sm z-10 scale-90 group-hover:scale-100"
                                 title="Hapus file ini"
                             >
                                 <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
@@ -696,7 +663,6 @@ window.reportMap = window.reportMap || function () {
                     </div>
                     @endif
 
-                    {{-- Upload progress --}}
                     <div wire:loading wire:target="evidenceFiles" class="mt-2">
                         <p class="text-xs text-gray-500 flex items-center gap-1.5">
                             <svg class="w-3 h-3 animate-spin" fill="none" viewBox="0 0 24 24" aria-hidden="true">
@@ -708,31 +674,31 @@ window.reportMap = window.reportMap || function () {
                     </div>
 
                     @error('evidenceFiles')
-                        <p class="mt-1.5 text-xs text-error">{{ $message }}</p>
+                        <p class="mt-1.5 text-xs text-gray-400">{{ $message }}</p>
                     @enderror
                     @error('evidenceFiles.*')
-                        <p class="mt-1.5 text-xs text-error">{{ $message }}</p>
+                        <p class="mt-1.5 text-xs text-gray-400">{{ $message }}</p>
                     @enderror
                 </div>
 
-                {{-- ── Actions ── --}}
-                <div class="flex gap-3 pt-3 border-t border-gray-100">
+                {{-- ── Actions (WIREFRAME) — beda tombol kembali untuk guest vs auth ── --}}
+                <div class="flex gap-3 pt-3 border-t border-gray-200">
                     @guest
                     <button
                         type="button"
                         wire:click="prevStep"
-                        class="px-5 py-3 rounded-lg border border-gray-200 text-gray-700 text-sm
-                               font-semibold hover:bg-gray-10 transition-colors"
+                        class="px-5 py-3 rounded-lg border border-gray-300 bg-gray-50 text-gray-500 text-sm
+                               font-semibold hover:bg-gray-100 transition-colors"
                     >
-                        Kembali
+                        [ Kembali ]
                     </button>
                     @endguest
 
                     @auth
                     <a href="{{ route('home') }}"
-                       class="px-5 py-3 rounded-lg border border-gray-200 text-gray-700 text-sm
-                              font-semibold hover:bg-gray-10 transition-colors text-center">
-                        Batal
+                       class="px-5 py-3 rounded-lg border border-gray-300 bg-gray-50 text-gray-500 text-sm
+                              font-semibold hover:bg-gray-100 transition-colors text-center">
+                        [ Batal ]
                     </a>
                     @endauth
 
@@ -741,11 +707,11 @@ window.reportMap = window.reportMap || function () {
                         wire:click="submit"
                         wire:loading.attr="disabled"
                         wire:target="submit"
-                        class="flex-1 flex items-center justify-center gap-2 bg-primary-500 hover:bg-primary-700
+                        class="flex-1 flex items-center justify-center gap-2 bg-gray-300 hover:bg-gray-400
                                disabled:opacity-60 text-white py-3 rounded-lg font-semibold text-sm
                                transition-all active:scale-[.98] shadow-sm"
                     >
-                        <span wire:loading.remove wire:target="submit">Kirim Laporan</span>
+                        <span wire:loading.remove wire:target="submit">[ Kirim Laporan ]</span>
                         <span wire:loading wire:target="submit" class="flex items-center gap-2">
                             <svg class="w-4 h-4 animate-spin" fill="none" viewBox="0 0 24 24" aria-hidden="true">
                                 <circle class="opacity-25" cx="12" cy="12" r="10"
@@ -761,13 +727,11 @@ window.reportMap = window.reportMap || function () {
             </div>
         </div>
 
-        {{-- Info proses selanjutnya --}}
-        <div class="mt-6 px-5 py-4 rounded-xl bg-blue-50 border border-blue-100">
-            <p class="text-sm text-blue-700 leading-relaxed">
-                <span class="font-semibold">Proses selanjutnya:</span>
-                Setelah laporan dikirim, sistem akan otomatis mengecek duplikasi dan memetakan ke OPD
-                yang berwenang. Anda akan menerima notifikasi WhatsApp dengan nomor tiket.
-            </p>
+        {{-- Info proses selanjutnya (WIREFRAME) --}}
+        <div class="mt-6 px-5 py-4 rounded-xl bg-gray-100 border border-gray-300">
+            <div class="h-3 w-40 bg-gray-300 rounded mb-1.5"></div>
+            <div class="h-3 w-full bg-gray-200 rounded mb-1"></div>
+            <div class="h-3 w-2/3 bg-gray-200 rounded"></div>
         </div>
         @endif
 

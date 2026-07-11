@@ -4,7 +4,7 @@
 @section('content')
 
 @php
-// Warna berbeda per OPD agar kartu lebih bervariasi
+// Variabel warna dipertahankan agar tidak error, tapi diabaikan di tampilan wireframe
 $colorPalette = [
     'bg-red-50 text-error border-red-100',
     'bg-blue-50 text-blue-600 border-blue-100',
@@ -20,106 +20,90 @@ $dotColors = ['bg-red-400','bg-blue-400','bg-green-400','bg-purple-400','bg-oran
 
 <div x-data="categoryModal()" class="space-y-6">
 
-    {{-- ── Header ── --}}
+    {{-- ── Header (Wireframe) ── --}}
     <div class="flex items-start justify-between gap-4">
         <div>
-            <h1 class="text-2xl font-bold text-gray-900">Manajemen Kategori</h1>
-            <p class="text-sm text-gray-500 mt-0.5">Kelola kategori laporan untuk sistem pelaporan</p>
+            <h1 class="text-2xl font-bold bg-gray-300 text-transparent rounded w-max">Manajemen Kategori</h1>
+            <p class="text-sm mt-1 bg-gray-200 text-transparent rounded w-max">Kelola kategori laporan untuk sistem pelaporan</p>
         </div>
         <button type="button" @@click="openCreate()"
-                class="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-primary-500 hover:bg-primary-700
-                       text-white text-sm font-semibold transition-colors shrink-0">
-            <svg class="w-4 h-4" fill="none" viewBox="0 0 16 16">
-                <path d="M8 2v12M2 8h12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-            </svg>
+                class="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-gray-300 border-2 border-dashed border-gray-400
+                       text-transparent text-sm font-semibold transition-colors shrink-0">
+            <div class="w-4 h-4 bg-gray-400 rounded-sm"></div>
             Tambah Kategori
         </button>
     </div>
 
-    {{-- ── Flash / Error ── --}}
+    {{-- ── Flash / Error (Wireframe) ── --}}
     @if (session('success'))
-    <div class="flex items-center gap-3 px-4 py-3 rounded-xl bg-green-50 border border-green-200 text-sm text-success">
-        <svg class="w-4 h-4 shrink-0" fill="none" viewBox="0 0 16 16">
-            <path d="M3 8l3.5 3.5L13 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-        </svg>
-        {{ session('success') }}
+    <div class="flex items-center gap-3 px-4 py-3 rounded-xl bg-gray-100 border-2 border-dashed border-gray-300 text-sm text-transparent">
+        <div class="w-4 h-4 shrink-0 bg-gray-300 rounded-full"></div>
+        <span class="bg-gray-300 rounded">{{ session('success') }}</span>
     </div>
     @endif
     @if ($errors->has('delete'))
-    <div class="flex items-center gap-3 px-4 py-3 rounded-xl bg-red-50 border border-red-200 text-sm text-error">
-        <svg class="w-4 h-4 shrink-0" fill="none" viewBox="0 0 16 16">
-            <path d="M8 5v4M8 10.5v.5M1.5 8a6.5 6.5 0 1013 0 6.5 6.5 0 00-13 0z"
-                  stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
-        </svg>
-        {{ $errors->first('delete') }}
+    <div class="flex items-center gap-3 px-4 py-3 rounded-xl bg-gray-100 border-2 border-dashed border-gray-300 text-sm text-transparent">
+        <div class="w-4 h-4 shrink-0 bg-gray-300 rounded-full"></div>
+        <span class="bg-gray-300 rounded">{{ $errors->first('delete') }}</span>
     </div>
     @endif
     @if ($errors->any() && !$errors->has('delete'))
     <div x-init="{{ session('modal_mode') === 'edit' ? 'openEditById('.session('modal_cat_id', 0).')' : 'openCreate()' }}"
-         class="px-4 py-3 rounded-xl bg-red-50 border border-red-200 text-sm text-error">
-        {{ $errors->first() }}
+         class="px-4 py-3 rounded-xl bg-gray-100 border-2 border-dashed border-gray-300 text-sm text-transparent">
+        <span class="bg-gray-300 rounded">{{ $errors->first() }}</span>
     </div>
     @endif
 
-    {{-- ── Stat Cards ── --}}
+    {{-- ── Stat Cards (Wireframe) ── --}}
     <div class="grid grid-cols-3 gap-4">
         @foreach ([
-            ['label' => 'Total Kategori',       'val' => $stats['total'],         'clr' => 'text-blue-600',   'ibg' => 'bg-blue-50'],
-            ['label' => 'Total Laporan',         'val' => number_format($stats['total_reports']), 'clr' => 'text-primary-500', 'ibg' => 'bg-red-50'],
-            ['label' => 'Rata-rata per Kategori','val' => $stats['avg_reports'],   'clr' => 'text-orange-600', 'ibg' => 'bg-orange-50'],
+            ['label' => 'Total Kategori',       'val' => $stats['total']],
+            ['label' => 'Total Laporan',         'val' => number_format($stats['total_reports'])],
+            ['label' => 'Rata-rata per Kategori','val' => $stats['avg_reports']],
         ] as $s)
-        <div class="bg-white rounded-2xl border border-gray-100 shadow-sm p-5 flex items-center gap-4">
-            <div class="w-11 h-11 rounded-xl {{ $s['ibg'] }} flex items-center justify-center shrink-0">
-                <svg class="w-5 h-5 {{ $s['clr'] }}" fill="none" viewBox="0 0 24 24">
-                    <path d="M4 6h16M4 10h16M4 14h16M4 18h16" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/>
-                </svg>
+        <div class="bg-white rounded-2xl border-2 border-dashed border-gray-300 p-5 flex items-center gap-4">
+            <div class="w-11 h-11 rounded-xl bg-gray-200 flex items-center justify-center shrink-0">
+                <div class="w-5 h-5 bg-gray-300 rounded"></div>
             </div>
             <div>
-                <p class="text-2xl font-bold text-gray-900 tabular-nums">{{ $s['val'] }}</p>
-                <p class="text-xs text-gray-400 mt-0.5">{{ $s['label'] }}</p>
+                <p class="text-2xl font-bold bg-gray-300 text-transparent rounded w-12 mb-1">{{ $s['val'] }}</p>
+                <p class="text-xs bg-gray-200 text-transparent rounded w-24">{{ $s['label'] }}</p>
             </div>
         </div>
         @endforeach
     </div>
 
-    {{-- ── Filter ── --}}
+    {{-- ── Filter (Wireframe) ── --}}
     <form method="GET" action="{{ route('admin.categories.index') }}">
         <div class="flex gap-3">
             <div class="flex-1 relative">
-                <svg class="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" fill="none" viewBox="0 0 16 16">
-                    <circle cx="7" cy="7" r="5" stroke="currentColor" stroke-width="1.5"/>
-                    <path d="M11 11l3 3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
-                </svg>
+                <div class="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 bg-gray-300 rounded-full"></div>
                 <input type="text" name="search" value="{{ request('search') }}"
                        placeholder="Cari nama atau deskripsi kategori..."
-                       class="w-full pl-10 pr-4 py-2.5 rounded-xl border border-gray-200 bg-white text-sm
-                              placeholder-gray-400 focus:border-primary-500 focus:ring-1 focus:ring-primary-500 outline-none transition-all">
+                       class="w-full pl-10 pr-4 py-2.5 rounded-xl border-2 border-dashed border-gray-300 bg-gray-50 text-sm
+                              text-transparent placeholder-transparent focus:outline-none">
             </div>
             <select name="department" onchange="this.form.submit()"
-                    class="px-3 py-2.5 rounded-xl border border-gray-200 bg-white text-sm text-gray-700
-                           focus:border-primary-500 focus:ring-1 focus:ring-primary-500 outline-none">
+                    class="px-3 py-2.5 rounded-xl border-2 border-dashed border-gray-300 bg-gray-50 text-sm text-transparent outline-none">
                 <option value="">Semua OPD</option>
                 @foreach ($departments as $d)
                 <option value="{{ $d->id }}" {{ request('department') == $d->id ? 'selected' : '' }}>{{ $d->name }}</option>
                 @endforeach
             </select>
             <button type="submit"
-                    class="px-4 py-2.5 rounded-xl bg-gray-900 hover:bg-gray-700 text-white text-sm font-semibold">Cari</button>
+                    class="px-4 py-2.5 rounded-xl bg-gray-300 border-2 border-dashed border-gray-400 text-transparent text-sm font-semibold">Cari</button>
             @if (request()->hasAny(['search','department']))
             <a href="{{ route('admin.categories.index') }}"
-               class="px-4 py-2.5 rounded-xl border border-gray-200 text-gray-600 text-sm font-semibold hover:bg-gray-10">Reset</a>
+               class="px-4 py-2.5 rounded-xl border-2 border-dashed border-gray-300 bg-gray-200 text-transparent text-sm font-semibold">Reset</a>
             @endif
         </div>
     </form>
 
-    {{-- ── Cards Grid ── --}}
+    {{-- ── Cards Grid (Wireframe) ── --}}
     @if ($categories->count() > 0)
     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
         @foreach ($categories as $cat)
         @php
-        $colorIdx = $cat->department_id ? ($cat->department_id % count($colorPalette)) : 0;
-        $colorClass = $colorPalette[$colorIdx];
-        $dotClass   = $dotColors[$colorIdx];
         $hasActive  = $cat->reports()->whereNotIn('status',['completed','rejected'])->count() > 0;
 
         $cardData = json_encode([
@@ -131,94 +115,64 @@ $dotColors = ['bg-red-400','bg-blue-400','bg-green-400','bg-purple-400','bg-oran
         ]);
         @endphp
 
-        <div class="bg-white rounded-2xl border border-gray-100 shadow-sm p-5 flex flex-col gap-3 hover:shadow-md transition-shadow">
+        <div class="bg-white rounded-2xl border-2 border-dashed border-gray-300 p-5 flex flex-col gap-3">
 
             {{-- Header --}}
             <div class="flex items-start gap-3">
-                {{-- Icon box --}}
-                <div class="w-12 h-12 rounded-xl border {{ $colorClass }} flex items-center justify-center shrink-0 text-xl">
-                    @if ($cat->icon)
-                    <img src="{{ $cat->icon }}" class="w-8 h-8 object-contain" alt=""
-                         onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
-                    <span style="display:none" class="w-8 h-8 items-center justify-center">
-                        <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24">
-                            <path d="M4 6h16M4 10h16M4 14h16M4 18h16" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/>
-                        </svg>
-                    </span>
-                    @else
-                    <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24">
-                        <path d="M4 6h16M4 10h16M4 14h16M4 18h16" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/>
-                    </svg>
-                    @endif
+                <div class="w-12 h-12 rounded-xl border-2 border-dashed border-gray-300 bg-gray-100 flex items-center justify-center shrink-0">
+                    <div class="w-6 h-6 bg-gray-300 rounded-sm"></div>
                 </div>
                 <div class="flex-1 min-w-0">
-                    <h3 class="text-base font-bold text-gray-900 leading-snug">{{ $cat->name }}</h3>
-                    <span class="inline-flex items-center gap-1 text-xs font-semibold px-2 py-0.5
-                                 rounded-full bg-green-100 text-success mt-0.5">
-                        <span class="w-1.5 h-1.5 rounded-full bg-success"></span>Aktif
+                    <h3 class="text-base font-bold bg-gray-300 text-transparent rounded w-32 mb-1 truncate">{{ $cat->name }}</h3>
+                    <span class="inline-flex items-center gap-1 text-xs font-semibold px-2 py-0.5 rounded-full bg-gray-200 text-transparent">
+                        <span class="w-1.5 h-1.5 rounded-full bg-gray-400"></span>Aktif
                     </span>
                 </div>
             </div>
 
             {{-- Deskripsi --}}
-            @if ($cat->description)
-            <p class="text-sm text-gray-500 leading-relaxed line-clamp-2">{{ $cat->description }}</p>
-            @endif
+            <div class="space-y-1 my-1">
+                <div class="bg-gray-200 text-transparent rounded w-full h-3"></div>
+                <div class="bg-gray-200 text-transparent rounded w-3/4 h-3"></div>
+            </div>
 
             {{-- OPD Badge --}}
             <div class="flex items-center gap-1.5">
-                <svg class="w-3.5 h-3.5 text-gray-400 shrink-0" fill="none" viewBox="0 0 14 14">
-                    <path d="M2 12V4.5L7 2l5 2.5V12M5 12V9h4v3" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
-                </svg>
-                <span class="text-xs text-gray-500 truncate">{{ $cat->department?->name ?? '—' }}</span>
+                <div class="w-3.5 h-3.5 bg-gray-300 rounded-sm shrink-0"></div>
+                <span class="text-xs bg-gray-200 text-transparent rounded w-48">{{ $cat->department?->name ?? '—' }}</span>
             </div>
 
             {{-- Total Laporan --}}
-            <div class="flex items-center justify-between">
+            <div class="flex items-center justify-between mt-1">
                 <div>
-                    <p class="text-[10px] text-gray-400 uppercase tracking-wide font-semibold">Total Laporan</p>
-                    <p class="text-xl font-bold tabular-nums" style="color: {{ ['#EF4444','#3B82F6','#22C55E','#A855F7','#F97316','#14B8A6','#EAB308','#EC4899'][$colorIdx] }}">
-                        {{ number_format($cat->reports_count) }}
-                    </p>
+                    <p class="text-[10px] font-semibold bg-gray-200 text-transparent rounded w-20 mb-1">Total Laporan</p>
+                    <p class="text-xl font-bold bg-gray-300 text-transparent rounded w-10">{{ number_format($cat->reports_count) }}</p>
                 </div>
-                <div class="w-3 h-3 rounded-full {{ $dotClass }}"></div>
+                <div class="w-3 h-3 rounded-full bg-gray-300"></div>
             </div>
 
             {{-- Actions --}}
-            <div class="flex gap-2 pt-1 border-t border-gray-50">
+            <div class="flex gap-2 pt-2 border-t-2 border-dashed border-gray-200">
                 <button type="button" @@click="openEdit({{ $cardData }})"
                         class="flex-1 flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl
-                               border border-blue-200 bg-blue-50 hover:bg-blue-100 text-blue-600
-                               text-sm font-semibold transition-colors">
-                    <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 14 14">
-                        <path d="M9.917 2.333a1.65 1.65 0 112.333 2.334L4.667 12.25H2.333V9.917L9.917 2.333z"
-                              stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
-                    </svg>
+                               border-2 border-dashed border-gray-300 bg-gray-100 text-transparent text-sm font-semibold">
                     Edit
                 </button>
-                <button type="button"
-                        @@click="openDelete({{ $cat->id }}, '{{ addslashes($cat->name) }}', {{ $cat->reports_count }}, {{ $hasActive ? 'true' : 'false' }})"
+                <button type="button" @@click="openDelete({{ $cat->id }}, '{{ addslashes($cat->name) }}', {{ $cat->reports_count }}, {{ $hasActive ? 'true' : 'false' }})"
                         class="flex-1 flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl
-                               border border-red-200 bg-red-50 hover:bg-red-100 text-error
-                               text-sm font-semibold transition-colors">
-                    <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 14 14">
-                        <path d="M1.75 3.5h10.5M4.667 3.5V2.333h4.666V3.5M5.833 6.417v3.5M8.167 6.417v3.5M2.917 3.5l.583 8.167h7l.583-8.167"
-                              stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
-                    </svg>
+                               border-2 border-dashed border-gray-300 bg-gray-100 text-transparent text-sm font-semibold">
                     Hapus
                 </button>
             </div>
 
             {{-- Warning laporan aktif --}}
             @if ($hasActive)
-            <div class="flex items-start gap-2 px-3 py-2.5 rounded-xl bg-yellow-50 border border-yellow-200">
-                <svg class="w-3.5 h-3.5 text-yellow-600 shrink-0 mt-0.5" fill="none" viewBox="0 0 14 14">
-                    <path d="M7 5.25v3M7 9.5v.25M1.167 12.25L7 2.333l5.833 9.917H1.167z"
-                          stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
-                </svg>
-                <p class="text-[10px] text-yellow-700 leading-relaxed">
-                    Kategori ini tidak dapat dihapus karena masih memiliki laporan aktif
-                </p>
+            <div class="flex items-start gap-2 px-3 py-2.5 rounded-xl bg-gray-100 border-2 border-dashed border-gray-300 mt-2">
+                <div class="w-3.5 h-3.5 bg-gray-300 rounded-full shrink-0 mt-0.5"></div>
+                <div class="space-y-1 w-full">
+                    <p class="text-[10px] bg-gray-200 text-transparent rounded w-full">Kategori ini tidak dapat dihapus</p>
+                    <p class="text-[10px] bg-gray-200 text-transparent rounded w-2/3">karena memiliki laporan aktif</p>
+                </div>
             </div>
             @endif
 
@@ -226,18 +180,16 @@ $dotColors = ['bg-red-400','bg-blue-400','bg-green-400','bg-purple-400','bg-oran
         @endforeach
     </div>
     @else
-    <div class="text-center py-16 bg-white rounded-2xl border border-gray-100 shadow-sm">
-        <svg class="w-12 h-12 text-gray-200 mx-auto mb-3" fill="none" viewBox="0 0 24 24">
-            <path d="M4 6h16M4 10h16M4 14h16M4 18h16" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/>
-        </svg>
-        <p class="text-sm font-semibold text-gray-700 mb-1">Belum ada kategori</p>
-        <p class="text-xs text-gray-400">Klik "Tambah Kategori" untuk menambahkan data baru</p>
+    <div class="text-center py-16 bg-white rounded-2xl border-2 border-dashed border-gray-300">
+        <div class="w-12 h-12 bg-gray-200 rounded mx-auto mb-3"></div>
+        <p class="text-sm font-semibold bg-gray-300 text-transparent rounded w-32 mx-auto mb-2">Belum ada kategori</p>
+        <p class="text-xs bg-gray-200 text-transparent rounded w-64 mx-auto">Klik "Tambah Kategori" untuk menambahkan data baru</p>
     </div>
     @endif
 
 
     {{-- ════════════════════════════
-         MODAL CREATE
+         MODAL CREATE (Wireframe)
     ════════════════════════════ --}}
     <template x-teleport="body">
     <div x-show="openMode === 'create'" x-cloak
@@ -245,74 +197,43 @@ $dotColors = ['bg-red-400','bg-blue-400','bg-green-400','bg-purple-400','bg-oran
          style="background:rgba(0,0,0,.45);"
          @@keydown.escape.window="close()">
 
-        <div class="bg-white rounded-2xl shadow-2xl w-full max-w-md"
-             @@click.stop
-             x-transition:enter="transition ease-out duration-200"
-             x-transition:enter-start="opacity-0 scale-95"
-             x-transition:enter-end="opacity-100 scale-100"
-             x-transition:leave="transition ease-in duration-150"
-             x-transition:leave-start="opacity-100 scale-100"
-             x-transition:leave-end="opacity-0 scale-95">
-
-            <div class="flex items-center justify-between px-6 py-4 border-b border-gray-100">
-                <h2 class="text-base font-bold text-gray-900">Tambah Kategori Baru</h2>
+        <div class="bg-white rounded-2xl border-2 border-dashed border-gray-300 shadow-2xl w-full max-w-md" @@click.stop>
+            <div class="flex items-center justify-between px-6 py-4 border-b border-gray-200">
+                <h2 class="text-base font-bold bg-gray-300 text-transparent rounded w-48">Tambah Kategori Baru</h2>
                 <button type="button" @@click="close()"
-                        class="w-8 h-8 rounded-lg bg-gray-100 hover:bg-gray-200 flex items-center justify-center text-gray-500">
-                    <svg class="w-4 h-4" fill="none" viewBox="0 0 16 16">
-                        <path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
-                    </svg>
+                        class="w-8 h-8 rounded-lg bg-gray-200 flex items-center justify-center">
+                    <div class="w-4 h-4 bg-gray-400 rounded-sm"></div>
                 </button>
             </div>
 
             <form method="POST" action="{{ route('admin.categories.store') }}">
                 @csrf
                 <div class="px-6 py-5 space-y-4">
-
                     <div>
-                        <label class="label-sm">Nama Kategori <span class="text-error">*</span></label>
-                        <input type="text" name="name" value="{{ old('name') }}" required
-                               placeholder="Contoh: Infrastruktur Jalan, Kebersihan..."
-                               class="input-field">
-                        @error('name') <p class="text-xs text-error mt-1">{{ $message }}</p> @enderror
+                        <label class="label-sm bg-gray-300 text-transparent rounded w-32 mb-2 block">Nama Kategori</label>
+                        <input type="text" name="name" required class="input-field-wireframe" placeholder="Nama Kategori">
                     </div>
-
                     <div>
-                        <label class="label-sm">OPD / Dinas Penanggung Jawab <span class="text-error">*</span></label>
-                        <select name="department_id" required class="input-field">
+                        <label class="label-sm bg-gray-300 text-transparent rounded w-48 mb-2 block">OPD Penanggung Jawab</label>
+                        <select name="department_id" required class="input-field-wireframe">
                             <option value="">-- Pilih OPD --</option>
-                            @foreach ($departments as $d)
-                            <option value="{{ $d->id }}" {{ old('department_id') == $d->id ? 'selected' : '' }}>
-                                {{ $d->name }}
-                            </option>
-                            @endforeach
                         </select>
-                        @error('department_id') <p class="text-xs text-error mt-1">{{ $message }}</p> @enderror
                     </div>
-
                     <div>
-                        <label class="label-sm">Deskripsi</label>
-                        <textarea name="description" rows="3"
-                                  placeholder="Jelaskan jenis laporan yang masuk dalam kategori ini..."
-                                  class="input-field resize-none">{{ old('description') }}</textarea>
+                        <label class="label-sm bg-gray-300 text-transparent rounded w-20 mb-2 block">Deskripsi</label>
+                        <textarea name="description" rows="3" class="input-field-wireframe resize-none" placeholder="Deskripsi"></textarea>
                     </div>
-
                     <div>
-                        <label class="label-sm">URL Icon <span class="text-xs font-normal text-gray-400">(opsional, URL gambar)</span></label>
-                        <input type="text" name="icon" value="{{ old('icon') }}"
-                               placeholder="https://..." class="input-field">
+                        <label class="label-sm bg-gray-300 text-transparent rounded w-24 mb-2 block">URL Icon</label>
+                        <input type="text" name="icon" class="input-field-wireframe" placeholder="URL Icon">
                     </div>
-
                 </div>
 
-                <div class="px-6 py-4 border-t border-gray-100 flex gap-3">
+                <div class="px-6 py-4 border-t border-gray-200 flex gap-3">
                     <button type="button" @@click="close()"
-                            class="px-5 py-2.5 rounded-xl border border-gray-200 text-gray-700 text-sm font-semibold hover:bg-gray-10">
-                        Batal
-                    </button>
+                            class="px-5 py-2.5 rounded-xl border-2 border-dashed border-gray-300 bg-gray-100 text-transparent text-sm font-semibold">Batal</button>
                     <button type="submit"
-                            class="flex-1 py-2.5 rounded-xl bg-primary-500 hover:bg-primary-700 text-white text-sm font-semibold">
-                        Simpan Kategori
-                    </button>
+                            class="flex-1 py-2.5 rounded-xl border-2 border-dashed border-gray-400 bg-gray-300 text-transparent text-sm font-semibold">Simpan Kategori</button>
                 </div>
             </form>
         </div>
@@ -321,7 +242,7 @@ $dotColors = ['bg-red-400','bg-blue-400','bg-green-400','bg-purple-400','bg-oran
 
 
     {{-- ════════════════════════════
-         MODAL EDIT
+         MODAL EDIT (Wireframe)
     ════════════════════════════ --}}
     <template x-teleport="body">
     <div x-show="openMode === 'edit'" x-cloak
@@ -329,21 +250,12 @@ $dotColors = ['bg-red-400','bg-blue-400','bg-green-400','bg-purple-400','bg-oran
          style="background:rgba(0,0,0,.45);"
          @@keydown.escape.window="close()">
 
-        <div class="bg-white rounded-2xl shadow-2xl w-full max-w-md"
-             @@click.stop
-             x-transition:enter="transition ease-out duration-200"
-             x-transition:enter-start="opacity-0 scale-95"
-             x-transition:enter-end="opacity-100 scale-100">
-
-            <div class="flex items-center justify-between px-6 py-4 border-b border-gray-100">
-                <h2 class="text-base font-bold text-gray-900">
-                    Edit Kategori: <span x-text="editData?.name" class="text-primary-500"></span>
-                </h2>
+        <div class="bg-white rounded-2xl border-2 border-dashed border-gray-300 shadow-2xl w-full max-w-md" @@click.stop>
+            <div class="flex items-center justify-between px-6 py-4 border-b border-gray-200">
+                <h2 class="text-base font-bold bg-gray-300 text-transparent rounded w-40">Edit Kategori</h2>
                 <button type="button" @@click="close()"
-                        class="w-8 h-8 rounded-lg bg-gray-100 hover:bg-gray-200 flex items-center justify-center text-gray-500">
-                    <svg class="w-4 h-4" fill="none" viewBox="0 0 16 16">
-                        <path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
-                    </svg>
+                        class="w-8 h-8 rounded-lg bg-gray-200 flex items-center justify-center">
+                    <div class="w-4 h-4 bg-gray-400 rounded-sm"></div>
                 </button>
             </div>
 
@@ -351,49 +263,28 @@ $dotColors = ['bg-red-400','bg-blue-400','bg-green-400','bg-purple-400','bg-oran
                 <form :action="`{{ url('admin/kategori') }}/${editData.id}`" method="POST">
                     @csrf @method('PUT')
                     <div class="px-6 py-5 space-y-4">
-
                         <div>
-                            <label class="label-sm">Nama Kategori <span class="text-error">*</span></label>
-                            <input type="text" name="name" :value="editData.name" required
-                                   class="input-field">
-                            @error('name') <p class="text-xs text-error mt-1">{{ $message }}</p> @enderror
+                            <label class="label-sm bg-gray-300 text-transparent rounded w-32 mb-2 block">Nama Kategori</label>
+                            <input type="text" name="name" :value="editData.name" required class="input-field-wireframe">
                         </div>
-
                         <div>
-                            <label class="label-sm">OPD / Dinas Penanggung Jawab <span class="text-error">*</span></label>
-                            <select name="department_id" id="edit-cat-dept" required class="input-field">
+                            <label class="label-sm bg-gray-300 text-transparent rounded w-48 mb-2 block">OPD Penanggung Jawab</label>
+                            <select name="department_id" id="edit-cat-dept" required class="input-field-wireframe">
                                 <option value="">-- Pilih OPD --</option>
-                                @foreach ($departments as $d)
-                                <option value="{{ $d->id }}">{{ $d->name }}</option>
-                                @endforeach
                             </select>
-                            @error('department_id') <p class="text-xs text-error mt-1">{{ $message }}</p> @enderror
                         </div>
-
                         <div>
-                            <label class="label-sm">Deskripsi</label>
-                            <textarea name="description" id="edit-cat-desc" rows="3"
-                                      class="input-field resize-none"
-                                      placeholder="Jelaskan jenis laporan yang masuk dalam kategori ini..."></textarea>
+                            <label class="label-sm bg-gray-300 text-transparent rounded w-20 mb-2 block">Deskripsi</label>
+                            <textarea name="description" id="edit-cat-desc" rows="3" class="input-field-wireframe resize-none"></textarea>
                         </div>
-
                         <div>
-                            <label class="label-sm">URL Icon <span class="text-xs font-normal text-gray-400">(opsional)</span></label>
-                            <input type="text" name="icon" id="edit-cat-icon"
-                                   placeholder="https://..." class="input-field">
+                            <label class="label-sm bg-gray-300 text-transparent rounded w-24 mb-2 block">URL Icon</label>
+                            <input type="text" name="icon" id="edit-cat-icon" class="input-field-wireframe">
                         </div>
-
                     </div>
-
-                    <div class="px-6 py-4 border-t border-gray-100 flex gap-3">
-                        <button type="button" @@click="close()"
-                                class="px-5 py-2.5 rounded-xl border border-gray-200 text-gray-700 text-sm font-semibold hover:bg-gray-10">
-                            Batal
-                        </button>
-                        <button type="submit"
-                                class="flex-1 py-2.5 rounded-xl bg-primary-500 hover:bg-primary-700 text-white text-sm font-semibold">
-                            Simpan Perubahan
-                        </button>
+                    <div class="px-6 py-4 border-t border-gray-200 flex gap-3">
+                        <button type="button" @@click="close()" class="px-5 py-2.5 rounded-xl border-2 border-dashed border-gray-300 bg-gray-100 text-transparent text-sm font-semibold">Batal</button>
+                        <button type="submit" class="flex-1 py-2.5 rounded-xl border-2 border-dashed border-gray-400 bg-gray-300 text-transparent text-sm font-semibold">Simpan Perubahan</button>
                     </div>
                 </form>
             </template>
@@ -403,7 +294,7 @@ $dotColors = ['bg-red-400','bg-blue-400','bg-green-400','bg-purple-400','bg-oran
 
 
     {{-- ════════════════════════════
-         MODAL HAPUS
+         MODAL HAPUS (Wireframe)
     ════════════════════════════ --}}
     <template x-teleport="body">
     <div x-show="openMode === 'delete'" x-cloak
@@ -411,55 +302,38 @@ $dotColors = ['bg-red-400','bg-blue-400','bg-green-400','bg-purple-400','bg-oran
          style="background:rgba(0,0,0,.45);"
          @@keydown.escape.window="close()">
 
-        <div class="bg-white rounded-2xl shadow-2xl w-full max-w-sm"
-             @@click.stop
-             x-transition:enter="transition ease-out duration-200"
-             x-transition:enter-start="opacity-0 scale-95"
-             x-transition:enter-end="opacity-100 scale-100">
-
+        <div class="bg-white rounded-2xl border-2 border-dashed border-gray-300 shadow-2xl w-full max-w-sm" @@click.stop>
             <div class="p-6 text-center">
-                <div class="w-16 h-16 rounded-full bg-red-100 flex items-center justify-center mx-auto mb-4">
-                    <svg class="w-8 h-8 text-error" fill="none" viewBox="0 0 24 24">
-                        <path d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"
-                              stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
-                    </svg>
+                <div class="w-16 h-16 rounded-full bg-gray-200 flex items-center justify-center mx-auto mb-4">
+                    <div class="w-8 h-8 bg-gray-300 rounded-sm"></div>
                 </div>
-                <h3 class="text-base font-bold text-gray-900 mb-2">Hapus Kategori?</h3>
-                <p class="text-sm text-gray-500 mb-1">
-                    Anda akan menghapus kategori
-                    <span class="font-semibold text-gray-900" x-text="deleteData?.name"></span>.
-                </p>
-                <p class="text-sm text-gray-500">
-                    Total laporan terkait:
-                    <span class="font-semibold" x-text="deleteData?.totalReports"></span>
-                </p>
+                <h3 class="text-base font-bold bg-gray-300 text-transparent rounded w-40 mx-auto mb-2">Hapus Kategori?</h3>
+                <p class="text-sm bg-gray-200 text-transparent rounded w-full mb-1">Anda akan menghapus kategori <span x-text="deleteData?.name"></span>.</p>
+                <p class="text-sm bg-gray-200 text-transparent rounded w-48 mx-auto mt-1 mb-3">Total laporan terkait: <span x-text="deleteData?.totalReports"></span></p>
 
                 <div x-show="deleteData?.hasActive"
-                     class="mt-3 px-4 py-3 rounded-xl bg-yellow-50 border border-yellow-200 text-xs text-yellow-800 text-left">
-                    <p class="font-semibold mb-0.5">Tidak dapat dihapus</p>
-                    <p>Masih terdapat laporan aktif pada kategori ini. Selesaikan semua laporan aktif sebelum menghapus kategori.</p>
+                     class="mt-3 px-4 py-3 rounded-xl bg-gray-100 border-2 border-dashed border-gray-300 text-left">
+                    <p class="font-semibold mb-1 bg-gray-300 text-transparent rounded w-32">Tidak dapat dihapus</p>
+                    <p class="bg-gray-200 text-transparent rounded w-full h-4 mb-1"></p>
+                    <p class="bg-gray-200 text-transparent rounded w-3/4 h-4"></p>
                 </div>
 
-                <p class="text-xs text-gray-400 mt-3" x-show="!deleteData?.hasActive">Tindakan ini tidak dapat dibatalkan.</p>
+                <p class="text-xs bg-gray-200 text-transparent rounded w-48 mx-auto mt-4" x-show="!deleteData?.hasActive">Tindakan ini tidak dapat dibatalkan.</p>
             </div>
 
             <div class="px-6 pb-6 flex gap-3">
                 <button type="button" @@click="close()"
-                        class="flex-1 py-2.5 rounded-xl border border-gray-200 text-gray-700 text-sm font-semibold hover:bg-gray-10">
-                    Batal
-                </button>
+                        class="flex-1 py-2.5 rounded-xl border-2 border-dashed border-gray-300 bg-gray-100 text-transparent text-sm font-semibold">Batal</button>
                 <template x-if="deleteData && !deleteData.hasActive">
                     <form :action="`{{ url('admin/kategori') }}/${deleteData.id}`" method="POST" class="flex-1">
                         @csrf @method('DELETE')
                         <button type="submit"
-                                class="w-full py-2.5 rounded-xl bg-error hover:bg-red-700 text-white text-sm font-semibold">
-                            Ya, Hapus
-                        </button>
+                                class="w-full py-2.5 rounded-xl border-2 border-dashed border-gray-400 bg-gray-300 text-transparent text-sm font-semibold">Ya, Hapus</button>
                     </form>
                 </template>
                 <template x-if="deleteData && deleteData.hasActive">
                     <button type="button" @@click="close()"
-                            class="flex-1 py-2.5 rounded-xl bg-gray-200 text-gray-500 text-sm font-semibold cursor-not-allowed">
+                            class="flex-1 py-2.5 rounded-xl border-2 border-dashed border-gray-300 bg-gray-200 text-transparent text-sm font-semibold cursor-not-allowed">
                         Tidak Dapat Dihapus
                     </button>
                 </template>
@@ -472,13 +346,15 @@ $dotColors = ['bg-red-400','bg-blue-400','bg-green-400','bg-purple-400','bg-oran
 
 {{-- ── Styles ── --}}
 <style>
-.input-field {
-    width:100%; padding:.75rem 1rem; border-radius:.75rem;
-    border:1px solid #E5E7EB; background:#F9FAFB; font-size:.875rem; color:#111827;
-    outline:none; transition:all .15s;
+.input-field-wireframe { 
+    width: 100%; 
+    padding: .75rem 1rem; 
+    border-radius: .75rem; 
+    border: 2px dashed #D1D5DB; 
+    background: #F3F4F6; 
+    color: transparent; 
+    outline: none; 
 }
-.input-field:focus { background:white; border-color:#C01818; box-shadow:0 0 0 1px #C01818; }
-.label-sm { display:block; font-size:.75rem; font-weight:600; color:#374151; margin-bottom:.375rem; }
 [x-cloak] { display:none !important; }
 </style>
 
@@ -503,13 +379,14 @@ function categoryModal() {
             this.deleteData = null;
             document.body.style.overflow = 'hidden';
 
-            // Set select & textarea setelah x-if selesai render (double nextTick)
             this.$nextTick(() => {
                 this.$nextTick(() => {
                     const dept = document.getElementById('edit-cat-dept');
                     const desc = document.getElementById('edit-cat-desc');
                     const icon = document.getElementById('edit-cat-icon');
 
+                    // Data value setting is maintained for functionality testing
+                    // Even if the visual is just skeleton elements
                     if (dept) dept.value = data.department_id || '';
                     if (desc) desc.value = data.description  || '';
                     if (icon) icon.value = data.icon         || '';

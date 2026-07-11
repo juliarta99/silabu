@@ -5,94 +5,85 @@
 
 <div x-data="deptModal()" class="space-y-6">
 
-    {{-- ── Header ── --}}
+    {{-- ── Header (Wireframe) ── --}}
     <div class="flex items-start justify-between gap-4">
         <div>
-            <h1 class="text-2xl font-bold text-gray-900">Manajemen OPD</h1>
-            <p class="text-sm text-gray-500 mt-0.5">Kelola Organisasi Perangkat Daerah dan Kepala Dinas</p>
+            <h1 class="text-2xl font-bold bg-gray-300 text-transparent rounded w-max">Manajemen OPD</h1>
+            <p class="text-sm mt-1 bg-gray-200 text-transparent rounded w-max">Kelola Organisasi Perangkat Daerah dan Kepala Dinas</p>
         </div>
         <button type="button" @@click="openCreate()"
-                class="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-primary-500 hover:bg-primary-700
-                       text-white text-sm font-semibold transition-colors shrink-0">
-            <svg class="w-4 h-4" fill="none" viewBox="0 0 16 16">
-                <path d="M8 2v12M2 8h12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-            </svg>
+                class="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-gray-300 border-2 border-dashed border-gray-400
+                       text-transparent text-sm font-semibold transition-colors shrink-0">
+            <div class="w-4 h-4 bg-gray-400 rounded-sm"></div>
             Tambah OPD
         </button>
     </div>
 
-    {{-- ── Flash / Error ── --}}
+    {{-- ── Flash / Error (Wireframe) ── --}}
     @if (session('success'))
-    <div class="flex items-center gap-3 px-4 py-3 rounded-xl bg-green-50 border border-green-200 text-sm text-success">
-        <svg class="w-4 h-4 shrink-0" fill="none" viewBox="0 0 16 16">
-            <path d="M3 8l3.5 3.5L13 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-        </svg>
-        {{ session('success') }}
+    <div class="flex items-center gap-3 px-4 py-3 rounded-xl bg-gray-100 border-2 border-dashed border-gray-300 text-sm text-transparent">
+        <div class="w-4 h-4 shrink-0 bg-gray-300 rounded-full"></div>
+        <span class="bg-gray-300 rounded">{{ session('success') }}</span>
     </div>
     @endif
     @if ($errors->has('delete'))
-    <div class="flex items-center gap-3 px-4 py-3 rounded-xl bg-red-50 border border-red-200 text-sm text-error">
-        {{ $errors->first('delete') }}
+    <div class="flex items-center gap-3 px-4 py-3 rounded-xl bg-gray-100 border-2 border-dashed border-gray-300 text-sm text-transparent">
+        <span class="bg-gray-300 rounded">{{ $errors->first('delete') }}</span>
     </div>
     @endif
     @if ($errors->has('head_error'))
     <div x-init="openHeadById({{ session('modal_dept_id', 0) }})"
-         class="px-4 py-3 rounded-xl bg-red-50 border border-red-200 text-sm text-error">
-        {{ $errors->first('head_error') }}
+         class="px-4 py-3 rounded-xl bg-gray-100 border-2 border-dashed border-gray-300 text-sm text-transparent">
+        <span class="bg-gray-300 rounded">{{ $errors->first('head_error') }}</span>
     </div>
     @endif
     @if ($errors->any() && !$errors->has('delete') && !$errors->has('head_error'))
     <div x-init="{{ session('modal_mode') === 'edit' ? 'openEditById('.session('modal_dept_id',0).')' : 'openCreate()' }}"
-         class="px-4 py-3 rounded-xl bg-red-50 border border-red-200 text-sm text-error">
-        {{ $errors->first() }}
+         class="px-4 py-3 rounded-xl bg-gray-100 border-2 border-dashed border-gray-300 text-sm text-transparent">
+        <span class="bg-gray-300 rounded">{{ $errors->first() }}</span>
     </div>
     @endif
 
-    {{-- ── Stat Cards ── --}}
+    {{-- ── Stat Cards (Wireframe) ── --}}
     <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
         @foreach ([
-            ['label' => 'Total OPD',        'val' => $stats['total'],         'clr' => 'text-blue-600',   'ibg' => 'bg-blue-50',   'icon' => 'M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-2 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4'],
-            ['label' => 'Total Petugas',    'val' => $stats['total_petugas'], 'clr' => 'text-success',    'ibg' => 'bg-green-50',  'icon' => 'M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z'],
-            ['label' => 'OPD Aktif',        'val' => $stats['aktif'],         'clr' => 'text-purple-600', 'ibg' => 'bg-purple-50', 'icon' => 'M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z'],
-            ['label' => 'Belum Ada Kadis',  'val' => $stats['belum_kadis'],   'clr' => $stats['belum_kadis'] > 0 ? 'text-orange-600' : 'text-gray-300', 'ibg' => $stats['belum_kadis'] > 0 ? 'bg-orange-50' : 'bg-gray-10', 'icon' => 'M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z'],
+            ['label' => 'Total OPD',        'val' => $stats['total']],
+            ['label' => 'Total Petugas',    'val' => $stats['total_petugas']],
+            ['label' => 'OPD Aktif',        'val' => $stats['aktif']],
+            ['label' => 'Belum Ada Kadis',  'val' => $stats['belum_kadis']],
         ] as $s)
-        <div class="bg-white rounded-2xl border border-gray-100 shadow-sm p-4 sm:p-5 flex items-center gap-3">
-            <div class="w-11 h-11 rounded-xl {{ $s['ibg'] }} flex items-center justify-center shrink-0">
-                <svg class="w-5 h-5 {{ $s['clr'] }}" fill="none" viewBox="0 0 24 24">
-                    <path d="{{ $s['icon'] }}" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
-                </svg>
+        <div class="bg-white rounded-2xl border-2 border-dashed border-gray-300 p-4 sm:p-5 flex items-center gap-3">
+            <div class="w-11 h-11 rounded-xl bg-gray-200 flex items-center justify-center shrink-0">
+                <div class="w-5 h-5 bg-gray-300 rounded"></div>
             </div>
             <div>
-                <p class="text-2xl font-bold text-gray-900 tabular-nums">{{ $s['val'] }}</p>
-                <p class="text-xs text-gray-400 mt-0.5">{{ $s['label'] }}</p>
+                <p class="text-2xl font-bold bg-gray-300 text-transparent rounded w-10 mb-1">{{ $s['val'] }}</p>
+                <p class="text-xs bg-gray-200 text-transparent rounded w-20">{{ $s['label'] }}</p>
             </div>
         </div>
         @endforeach
     </div>
 
-    {{-- ── Search ── --}}
+    {{-- ── Search (Wireframe) ── --}}
     <form method="GET" action="{{ route('admin.departments.index') }}">
         <div class="flex gap-3">
             <div class="flex-1 relative">
-                <svg class="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" fill="none" viewBox="0 0 16 16">
-                    <circle cx="7" cy="7" r="5" stroke="currentColor" stroke-width="1.5"/>
-                    <path d="M11 11l3 3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
-                </svg>
+                <div class="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 bg-gray-300 rounded-full"></div>
                 <input type="text" name="search" value="{{ request('search') }}"
                        placeholder="Cari nama OPD atau kepala dinas..."
-                       class="w-full pl-10 pr-4 py-2.5 rounded-xl border border-gray-200 bg-white text-sm
-                              placeholder-gray-400 focus:border-primary-500 focus:ring-1 focus:ring-primary-500 outline-none transition-all">
+                       class="w-full pl-10 pr-4 py-2.5 rounded-xl border-2 border-dashed border-gray-300 bg-gray-50 text-sm
+                              text-transparent placeholder-transparent focus:outline-none">
             </div>
             <button type="submit"
-                    class="px-4 py-2.5 rounded-xl bg-gray-900 hover:bg-gray-700 text-white text-sm font-semibold">Cari</button>
+                    class="px-4 py-2.5 rounded-xl bg-gray-300 border-2 border-dashed border-gray-400 text-transparent text-sm font-semibold">Cari</button>
             @if (request('search'))
             <a href="{{ route('admin.departments.index') }}"
-               class="px-4 py-2.5 rounded-xl border border-gray-200 text-gray-600 text-sm font-semibold hover:bg-gray-10">Reset</a>
+               class="px-4 py-2.5 rounded-xl border-2 border-dashed border-gray-300 bg-gray-200 text-transparent text-sm font-semibold">Reset</a>
             @endif
         </div>
     </form>
 
-    {{-- ── Cards Grid ── --}}
+    {{-- ── Cards Grid (Wireframe) ── --}}
     @if ($departments->count() > 0)
     <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
         @foreach ($departments as $dept)
@@ -117,119 +108,85 @@
         ]);
         @endphp
 
-        <div class="bg-white rounded-2xl border border-gray-100 shadow-sm p-5 flex flex-col gap-3 hover:shadow-md transition-shadow">
+        <div class="bg-white rounded-2xl border-2 border-dashed border-gray-300 p-5 flex flex-col gap-3">
 
             {{-- Header --}}
             <div class="flex items-start justify-between gap-3">
                 <div class="flex-1 min-w-0">
-                    <div class="flex items-center gap-2 mb-0.5">
-                        <h3 class="text-base font-bold text-gray-900 leading-snug truncate">{{ $dept->name }}</h3>
-                        <div class="w-8 h-8 rounded-lg bg-blue-50 flex items-center justify-center shrink-0">
-                            <svg class="w-4 h-4 text-blue-500" fill="none" viewBox="0 0 24 24">
-                                <path d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-2 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"
-                                      stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
-                            </svg>
+                    <div class="flex items-center gap-2 mb-1">
+                        <h3 class="text-base font-bold bg-gray-300 text-transparent rounded w-48 truncate">{{ $dept->name }}</h3>
+                        <div class="w-8 h-8 rounded-lg bg-gray-200 flex items-center justify-center shrink-0">
+                            <div class="w-4 h-4 bg-gray-300 rounded"></div>
                         </div>
                     </div>
-                    <p class="text-xs text-gray-400 font-medium">{{ $dept->code }}</p>
-                    <span class="inline-flex items-center gap-1 text-xs font-semibold px-2 py-0.5 rounded-full mt-1
-                                 {{ $hasHead ? 'bg-green-100 text-success' : 'bg-orange-100 text-orange-600' }}">
-                        <span class="w-1.5 h-1.5 rounded-full {{ $hasHead ? 'bg-success' : 'bg-orange-400' }}"></span>
-                        {{ $hasHead ? 'Aktif' : 'Belum ada Kadis' }}
+                    <p class="text-xs bg-gray-200 text-transparent rounded w-16 mb-1">{{ $dept->code }}</p>
+                    <span class="inline-flex items-center gap-1 text-xs font-semibold px-2 py-0.5 rounded-full mt-1 bg-gray-200 text-transparent">
+                        <span class="w-1.5 h-1.5 rounded-full bg-gray-400"></span>
+                        Status OPD
                     </span>
                 </div>
             </div>
 
             {{-- Kepala Dinas --}}
-            <div>
-                <p class="text-[10px] font-semibold text-gray-400 uppercase tracking-wide mb-1">Kepala Dinas</p>
-                @if ($hasHead)
-                <p class="text-sm font-bold text-gray-900">{{ $head->user->name }}</p>
-                <p class="text-xs text-gray-400">NIP: {{ $head->nip }}</p>
-                @else
-                <p class="text-sm font-semibold text-orange-500">Belum ditugaskan</p>
-                @endif
+            <div class="mt-1">
+                <p class="text-[10px] font-semibold bg-gray-200 text-transparent rounded w-20 mb-1">Kepala Dinas</p>
+                <p class="text-sm font-bold bg-gray-300 text-transparent rounded w-32 mb-1">{{ $hasHead ? $head->user->name : 'Belum ditugaskan' }}</p>
+                <p class="text-xs bg-gray-200 text-transparent rounded w-24">NIP: XXXXXXX</p>
             </div>
 
             {{-- Alamat & Kontak --}}
-            <div class="space-y-1.5">
+            <div class="space-y-2 mt-1">
                 @if ($dept->address)
                 <div>
-                    <p class="text-[10px] font-semibold text-gray-400 uppercase tracking-wide mb-0.5">Alamat</p>
-                    <p class="text-sm text-gray-600">{{ $dept->address }}</p>
+                    <p class="text-[10px] font-semibold bg-gray-200 text-transparent rounded w-12 mb-1">Alamat</p>
+                    <p class="text-sm bg-gray-200 text-transparent rounded w-full">{{ $dept->address }}</p>
                 </div>
                 @endif
                 <div class="grid grid-cols-2 gap-3">
                     <div>
-                        <p class="text-[10px] font-semibold text-gray-400 uppercase tracking-wide mb-0.5">Telepon</p>
-                        <p class="text-sm text-gray-700">{{ $dept->phone }}</p>
+                        <p class="text-[10px] font-semibold bg-gray-200 text-transparent rounded w-16 mb-1">Telepon</p>
+                        <p class="text-sm bg-gray-200 text-transparent rounded w-24">{{ $dept->phone }}</p>
                     </div>
                     <div>
-                        <p class="text-[10px] font-semibold text-gray-400 uppercase tracking-wide mb-0.5">Email</p>
-                        <p class="text-sm text-gray-700 truncate">{{ $dept->email }}</p>
+                        <p class="text-[10px] font-semibold bg-gray-200 text-transparent rounded w-12 mb-1">Email</p>
+                        <p class="text-sm bg-gray-200 text-transparent rounded w-32 truncate">{{ $dept->email }}</p>
                     </div>
                 </div>
             </div>
 
             {{-- Stats --}}
-            <div class="flex items-center gap-6 pt-2 pb-1 border-t border-gray-50">
+            <div class="flex items-center gap-6 pt-3 pb-1 border-t-2 border-dashed border-gray-200">
                 <div class="flex items-center gap-1.5">
-                    <svg class="w-4 h-4 text-gray-400" fill="none" viewBox="0 0 16 16">
-                        <circle cx="8" cy="5" r="2.5" stroke="currentColor" stroke-width="1.2"/>
-                        <path d="M2 14c0-3.314 2.686-6 6-6s6 2.686 6 6" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
-                    </svg>
+                    <div class="w-4 h-4 bg-gray-300 rounded-full"></div>
                     <div>
-                        <p class="text-[10px] text-gray-400">Petugas</p>
-                        <p class="text-sm font-bold text-gray-900">{{ $dept->total_petugas }}</p>
+                        <p class="text-[10px] bg-gray-200 text-transparent rounded w-12 mb-0.5">Petugas</p>
+                        <p class="text-sm font-bold bg-gray-300 text-transparent rounded w-6">{{ $dept->total_petugas }}</p>
                     </div>
                 </div>
                 <div class="flex items-center gap-1.5">
-                    <svg class="w-4 h-4 text-gray-400" fill="none" viewBox="0 0 16 16">
-                        <path d="M2 4h12M4 8h8M6 12h4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
-                    </svg>
+                    <div class="w-4 h-4 bg-gray-300 rounded"></div>
                     <div>
-                        <p class="text-[10px] text-gray-400">Kategori</p>
-                        <p class="text-sm font-bold text-gray-900">{{ $dept->categories_count }}</p>
+                        <p class="text-[10px] bg-gray-200 text-transparent rounded w-12 mb-0.5">Kategori</p>
+                        <p class="text-sm font-bold bg-gray-300 text-transparent rounded w-6">{{ $dept->categories_count }}</p>
                     </div>
                 </div>
             </div>
 
             {{-- Actions --}}
-            <div class="flex gap-2">
-                {{-- Tugaskan / Ubah Kadis --}}
+            <div class="flex gap-2 mt-1">
                 <button type="button" @@click="openHead({{ $headData }})"
-                        class="flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl text-sm font-semibold
-                               transition-colors border
-                               {{ $hasHead
-                                   ? 'border-blue-200 bg-blue-50 hover:bg-blue-100 text-blue-600'
-                                   : 'border-orange-200 bg-orange-50 hover:bg-orange-100 text-orange-600' }}">
-                    <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 14 14">
-                        <circle cx="7" cy="4.5" r="2.5" stroke="currentColor" stroke-width="1.1"/>
-                        <path d="M1.5 13c0-3.038 2.462-5.5 5.5-5.5S12.5 9.962 12.5 13" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/>
-                    </svg>
-                    {{ $hasHead ? 'Ubah Kadis' : 'Tugaskan Kadis' }}
+                        class="flex-1 items-center justify-center gap-1.5 px-3 py-2 rounded-xl text-sm font-semibold
+                               border-2 border-dashed border-gray-300 bg-gray-100 text-transparent">
+                    Tugaskan Kadis
                 </button>
-
                 <button type="button" @@click="openEdit({{ $editData }})"
-                        class="flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl
-                               border border-gray-200 bg-gray-10 hover:bg-gray-100 text-gray-700
-                               text-sm font-semibold transition-colors">
-                    <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 14 14">
-                        <path d="M9.917 2.333a1.65 1.65 0 112.333 2.334L4.667 12.25H2.333V9.917L9.917 2.333z"
-                              stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
-                    </svg>
+                        class="flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl text-sm font-semibold
+                               border-2 border-dashed border-gray-300 bg-gray-100 text-transparent">
                     Edit
                 </button>
-
-                <button type="button"
-                        @@click="openDelete({{ $dept->id }}, '{{ addslashes($dept->name) }}')"
-                        class="flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl
-                               border border-red-200 bg-red-50 hover:bg-red-100 text-error
-                               text-sm font-semibold transition-colors">
-                    <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 14 14">
-                        <path d="M1.75 3.5h10.5M4.667 3.5V2.333h4.666V3.5M5.833 6.417v3.5M8.167 6.417v3.5M2.917 3.5l.583 8.167h7l.583-8.167"
-                              stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
-                    </svg>
+                <button type="button" @@click="openDelete({{ $dept->id }}, '{{ addslashes($dept->name) }}')"
+                        class="flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl text-sm font-semibold
+                               border-2 border-dashed border-gray-300 bg-gray-100 text-transparent">
                     Hapus
                 </button>
             </div>
@@ -238,28 +195,26 @@
         @endforeach
     </div>
     @else
-    <div class="text-center py-16 bg-white rounded-2xl border border-gray-100 shadow-sm">
-        <p class="text-sm font-semibold text-gray-700 mb-1">Belum ada OPD</p>
-        <p class="text-xs text-gray-400">Klik "Tambah OPD" untuk menambahkan data baru</p>
+    <div class="text-center py-16 bg-white rounded-2xl border-2 border-dashed border-gray-300">
+        <div class="w-12 h-12 bg-gray-200 rounded mx-auto mb-3"></div>
+        <p class="text-sm font-semibold bg-gray-300 text-transparent rounded w-32 mx-auto mb-2">Belum ada OPD</p>
+        <p class="text-xs bg-gray-200 text-transparent rounded w-64 mx-auto">Klik "Tambah OPD" untuk menambahkan data baru</p>
     </div>
     @endif
 
 
-    {{-- ════ MODAL TAMBAH OPD ════ --}}
+    {{-- ════ MODAL TAMBAH OPD (Wireframe) ════ --}}
     <template x-teleport="body">
     <div x-show="openMode === 'create'" x-cloak
          class="fixed inset-0 z-50 flex items-center justify-center p-4"
          style="background:rgba(0,0,0,.45);"
          @@keydown.escape.window="close()">
-        <div class="bg-white rounded-2xl shadow-2xl w-full max-w-lg" @@click.stop
-             x-transition:enter="transition ease-out duration-200"
-             x-transition:enter-start="opacity-0 scale-95"
-             x-transition:enter-end="opacity-100 scale-100">
+        <div class="bg-white rounded-2xl border-2 border-dashed border-gray-300 shadow-2xl w-full max-w-lg" @@click.stop>
 
-            <div class="flex items-center justify-between px-6 py-4 border-b border-gray-100">
-                <h2 class="text-base font-bold text-gray-900">Tambah OPD Baru</h2>
-                <button type="button" @@click="close()" class="w-8 h-8 rounded-lg bg-gray-100 hover:bg-gray-200 flex items-center justify-center text-gray-500">
-                    <svg class="w-4 h-4" fill="none" viewBox="0 0 16 16"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+            <div class="flex items-center justify-between px-6 py-4 border-b border-gray-200">
+                <h2 class="text-base font-bold bg-gray-300 text-transparent rounded w-40">Tambah OPD Baru</h2>
+                <button type="button" @@click="close()" class="w-8 h-8 rounded-lg bg-gray-200 flex items-center justify-center">
+                    <div class="w-4 h-4 bg-gray-400 rounded-sm"></div>
                 </button>
             </div>
 
@@ -268,42 +223,34 @@
                 <div class="px-6 py-5 space-y-4">
                     <div class="grid grid-cols-2 gap-4">
                         <div class="col-span-2">
-                            <label class="label-sm">Nama OPD <span class="text-error">*</span></label>
-                            <input type="text" name="name" value="{{ old('name') }}" required
-                                   placeholder="Contoh: Dinas Pekerjaan Umum..." class="input-field">
-                            @error('name') <p class="text-xs text-error mt-1">{{ $message }}</p> @enderror
+                            <label class="label-sm bg-gray-300 text-transparent rounded w-24 mb-2 block">Nama OPD</label>
+                            <input type="text" name="name" required class="input-field-wireframe" placeholder="Nama">
                         </div>
                         <div>
-                            <label class="label-sm">Kode OPD <span class="text-error">*</span></label>
-                            <input type="text" name="code" value="{{ old('code') }}" required
-                                   placeholder="Contoh: PUPR" class="input-field uppercase">
-                            @error('code') <p class="text-xs text-error mt-1">{{ $message }}</p> @enderror
+                            <label class="label-sm bg-gray-300 text-transparent rounded w-20 mb-2 block">Kode OPD</label>
+                            <input type="text" name="code" required class="input-field-wireframe" placeholder="Kode">
                         </div>
                         <div>
-                            <label class="label-sm">Nomor Telepon <span class="text-error">*</span></label>
-                            <input type="text" name="phone" value="{{ old('phone') }}" required
-                                   placeholder="0361-XXXXXX" class="input-field">
-                            @error('phone') <p class="text-xs text-error mt-1">{{ $message }}</p> @enderror
+                            <label class="label-sm bg-gray-300 text-transparent rounded w-28 mb-2 block">Nomor Telepon</label>
+                            <input type="text" name="phone" required class="input-field-wireframe" placeholder="Telepon">
                         </div>
                         <div class="col-span-2">
-                            <label class="label-sm">Email Kantor <span class="text-error">*</span></label>
-                            <input type="email" name="email" value="{{ old('email') }}" required
-                                   placeholder="opd@badungkab.go.id" class="input-field">
-                            @error('email') <p class="text-xs text-error mt-1">{{ $message }}</p> @enderror
+                            <label class="label-sm bg-gray-300 text-transparent rounded w-24 mb-2 block">Email Kantor</label>
+                            <input type="email" name="email" required class="input-field-wireframe" placeholder="Email">
                         </div>
                         <div class="col-span-2">
-                            <label class="label-sm">Alamat</label>
-                            <input type="text" name="address" value="{{ old('address') }}"
-                                   placeholder="Jl. ..." class="input-field">
+                            <label class="label-sm bg-gray-300 text-transparent rounded w-16 mb-2 block">Alamat</label>
+                            <input type="text" name="address" class="input-field-wireframe" placeholder="Alamat">
                         </div>
                     </div>
-                    <div class="px-4 py-3 rounded-xl bg-blue-50 border border-blue-100 text-xs text-blue-700">
-                        OPD baru akan berstatus <strong>Belum Aktif</strong> sampai Kepala Dinas ditugaskan.
+                    <div class="px-4 py-3 rounded-xl bg-gray-100 border-2 border-dashed border-gray-200">
+                        <p class="bg-gray-200 text-transparent rounded w-full h-4 mb-1"></p>
+                        <p class="bg-gray-200 text-transparent rounded w-1/2 h-4"></p>
                     </div>
                 </div>
-                <div class="px-6 py-4 border-t border-gray-100 flex gap-3">
-                    <button type="button" @@click="close()" class="px-5 py-2.5 rounded-xl border border-gray-200 text-gray-700 text-sm font-semibold hover:bg-gray-10">Batal</button>
-                    <button type="submit" class="flex-1 py-2.5 rounded-xl bg-primary-500 hover:bg-primary-700 text-white text-sm font-semibold">Simpan OPD</button>
+                <div class="px-6 py-4 border-t border-gray-200 flex gap-3">
+                    <button type="button" @@click="close()" class="px-5 py-2.5 rounded-xl border-2 border-dashed border-gray-300 bg-gray-100 text-transparent text-sm font-semibold">Batal</button>
+                    <button type="submit" class="flex-1 py-2.5 rounded-xl border-2 border-dashed border-gray-400 bg-gray-300 text-transparent text-sm font-semibold">Simpan OPD</button>
                 </div>
             </form>
         </div>
@@ -311,21 +258,18 @@
     </template>
 
 
-    {{-- ════ MODAL EDIT OPD ════ --}}
+    {{-- ════ MODAL EDIT OPD (Wireframe) ════ --}}
     <template x-teleport="body">
     <div x-show="openMode === 'edit'" x-cloak
          class="fixed inset-0 z-50 flex items-center justify-center p-4"
          style="background:rgba(0,0,0,.45);"
          @@keydown.escape.window="close()">
-        <div class="bg-white rounded-2xl shadow-2xl w-full max-w-lg" @@click.stop
-             x-transition:enter="transition ease-out duration-200"
-             x-transition:enter-start="opacity-0 scale-95"
-             x-transition:enter-end="opacity-100 scale-100">
+        <div class="bg-white rounded-2xl border-2 border-dashed border-gray-300 shadow-2xl w-full max-w-lg" @@click.stop>
 
-            <div class="flex items-center justify-between px-6 py-4 border-b border-gray-100">
-                <h2 class="text-base font-bold text-gray-900">Edit OPD: <span x-text="editData?.name" class="text-primary-500"></span></h2>
-                <button type="button" @@click="close()" class="w-8 h-8 rounded-lg bg-gray-100 hover:bg-gray-200 flex items-center justify-center text-gray-500">
-                    <svg class="w-4 h-4" fill="none" viewBox="0 0 16 16"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+            <div class="flex items-center justify-between px-6 py-4 border-b border-gray-200">
+                <h2 class="text-base font-bold bg-gray-300 text-transparent rounded w-48">Edit OPD</h2>
+                <button type="button" @@click="close()" class="w-8 h-8 rounded-lg bg-gray-200 flex items-center justify-center">
+                    <div class="w-4 h-4 bg-gray-400 rounded-sm"></div>
                 </button>
             </div>
 
@@ -335,30 +279,30 @@
                     <div class="px-6 py-5 space-y-4">
                         <div class="grid grid-cols-2 gap-4">
                             <div class="col-span-2">
-                                <label class="label-sm">Nama OPD <span class="text-error">*</span></label>
-                                <input type="text" name="name" :value="editData.name" required class="input-field">
+                                <label class="label-sm bg-gray-300 text-transparent rounded w-24 mb-2 block">Nama OPD</label>
+                                <input type="text" name="name" :value="editData.name" required class="input-field-wireframe">
                             </div>
                             <div>
-                                <label class="label-sm">Kode OPD <span class="text-error">*</span></label>
-                                <input type="text" name="code" id="edit-dept-code" required class="input-field uppercase">
+                                <label class="label-sm bg-gray-300 text-transparent rounded w-20 mb-2 block">Kode OPD</label>
+                                <input type="text" name="code" id="edit-dept-code" required class="input-field-wireframe">
                             </div>
                             <div>
-                                <label class="label-sm">Nomor Telepon <span class="text-error">*</span></label>
-                                <input type="text" name="phone" id="edit-dept-phone" required class="input-field">
+                                <label class="label-sm bg-gray-300 text-transparent rounded w-28 mb-2 block">Nomor Telepon</label>
+                                <input type="text" name="phone" id="edit-dept-phone" required class="input-field-wireframe">
                             </div>
                             <div class="col-span-2">
-                                <label class="label-sm">Email Kantor <span class="text-error">*</span></label>
-                                <input type="email" name="email" id="edit-dept-email" required class="input-field">
+                                <label class="label-sm bg-gray-300 text-transparent rounded w-24 mb-2 block">Email Kantor</label>
+                                <input type="email" name="email" id="edit-dept-email" required class="input-field-wireframe">
                             </div>
                             <div class="col-span-2">
-                                <label class="label-sm">Alamat</label>
-                                <input type="text" name="address" id="edit-dept-address" class="input-field">
+                                <label class="label-sm bg-gray-300 text-transparent rounded w-16 mb-2 block">Alamat</label>
+                                <input type="text" name="address" id="edit-dept-address" class="input-field-wireframe">
                             </div>
                         </div>
                     </div>
-                    <div class="px-6 py-4 border-t border-gray-100 flex gap-3">
-                        <button type="button" @@click="close()" class="px-5 py-2.5 rounded-xl border border-gray-200 text-gray-700 text-sm font-semibold hover:bg-gray-10">Batal</button>
-                        <button type="submit" class="flex-1 py-2.5 rounded-xl bg-primary-500 hover:bg-primary-700 text-white text-sm font-semibold">Simpan Perubahan</button>
+                    <div class="px-6 py-4 border-t border-gray-200 flex gap-3">
+                        <button type="button" @@click="close()" class="px-5 py-2.5 rounded-xl border-2 border-dashed border-gray-300 bg-gray-100 text-transparent text-sm font-semibold">Batal</button>
+                        <button type="submit" class="flex-1 py-2.5 rounded-xl border-2 border-dashed border-gray-400 bg-gray-300 text-transparent text-sm font-semibold">Simpan Perubahan</button>
                     </div>
                 </form>
             </template>
@@ -367,25 +311,21 @@
     </template>
 
 
-    {{-- ════ MODAL TUGASKAN / UBAH KADIS ════ --}}
+    {{-- ════ MODAL TUGASKAN / UBAH KADIS (Wireframe) ════ --}}
     <template x-teleport="body">
     <div x-show="openMode === 'head'" x-cloak
          class="fixed inset-0 z-50 flex items-center justify-center p-4"
          style="background:rgba(0,0,0,.45);"
          @@keydown.escape.window="close()">
-        <div class="bg-white rounded-2xl shadow-2xl w-full max-w-lg" @@click.stop
-             x-transition:enter="transition ease-out duration-200"
-             x-transition:enter-start="opacity-0 scale-95"
-             x-transition:enter-end="opacity-100 scale-100">
+        <div class="bg-white rounded-2xl border-2 border-dashed border-gray-300 shadow-2xl w-full max-w-lg" @@click.stop>
 
-            <div class="flex items-center justify-between px-6 py-4 border-b border-gray-100">
+            <div class="flex items-center justify-between px-6 py-4 border-b border-gray-200">
                 <div>
-                    <h2 class="text-base font-bold text-gray-900"
-                        x-text="headData?.hasHead ? 'Ubah Kepala Dinas' : 'Tugaskan Kepala Dinas'"></h2>
-                    <p class="text-xs text-gray-400 mt-0.5" x-text="headData?.name"></p>
+                    <h2 class="text-base font-bold bg-gray-300 text-transparent rounded w-40 mb-1">Tugaskan Kadis</h2>
+                    <p class="text-xs bg-gray-200 text-transparent rounded w-32" x-text="headData?.name"></p>
                 </div>
-                <button type="button" @@click="close()" class="w-8 h-8 rounded-lg bg-gray-100 hover:bg-gray-200 flex items-center justify-center text-gray-500">
-                    <svg class="w-4 h-4" fill="none" viewBox="0 0 16 16"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+                <button type="button" @@click="close()" class="w-8 h-8 rounded-lg bg-gray-200 flex items-center justify-center">
+                    <div class="w-4 h-4 bg-gray-400 rounded-sm"></div>
                 </button>
             </div>
 
@@ -397,29 +337,24 @@
 
                         {{-- Kadis saat ini --}}
                         <div x-show="headData.hasHead"
-                             class="flex items-center gap-3 px-4 py-3 rounded-xl bg-gray-10 border border-gray-200">
-                            <div class="w-9 h-9 rounded-full bg-primary-100 flex items-center justify-center shrink-0">
-                                <svg class="w-4 h-4 text-primary-600" fill="none" viewBox="0 0 16 16">
-                                    <circle cx="8" cy="5" r="2.5" stroke="currentColor" stroke-width="1.2"/>
-                                    <path d="M2 14c0-3.314 2.686-6 6-6s6 2.686 6 6" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
-                                </svg>
-                            </div>
+                             class="flex items-center gap-3 px-4 py-3 rounded-xl bg-gray-50 border-2 border-dashed border-gray-200">
+                            <div class="w-9 h-9 rounded-full bg-gray-200 flex items-center justify-center shrink-0"></div>
                             <div>
-                                <p class="text-[10px] text-gray-400 uppercase font-semibold tracking-wide">Kadis Saat Ini</p>
-                                <p class="text-sm font-bold text-gray-900" x-text="headData.headName"></p>
+                                <p class="text-[10px] bg-gray-200 text-transparent rounded w-24 mb-1">Kadis Saat Ini</p>
+                                <p class="text-sm font-bold bg-gray-300 text-transparent rounded w-32" x-text="headData.headName"></p>
                             </div>
                         </div>
 
                         {{-- Tab mode --}}
-                        <div class="flex gap-2 p-1 bg-gray-100 rounded-xl">
+                        <div class="flex gap-2 p-1 bg-gray-100 border-2 border-dashed border-gray-300 rounded-xl">
                             <button type="button" @@click="mode = 'existing'"
-                                    :class="mode === 'existing' ? 'bg-white shadow-sm text-gray-900' : 'text-gray-500'"
-                                    class="flex-1 py-2 rounded-lg text-sm font-semibold transition-all">
+                                    :class="mode === 'existing' ? 'bg-gray-300' : 'bg-transparent'"
+                                    class="flex-1 py-2 rounded-lg text-sm font-semibold text-transparent transition-all">
                                 Pilih dari Pegawai
                             </button>
                             <button type="button" @@click="mode = 'new'"
-                                    :class="mode === 'new' ? 'bg-white shadow-sm text-gray-900' : 'text-gray-500'"
-                                    class="flex-1 py-2 rounded-lg text-sm font-semibold transition-all">
+                                    :class="mode === 'new' ? 'bg-gray-300' : 'bg-transparent'"
+                                    class="flex-1 py-2 rounded-lg text-sm font-semibold text-transparent transition-all">
                                 Tambah Pegawai Baru
                             </button>
                         </div>
@@ -429,56 +364,46 @@
                         {{-- Mode: pilih pegawai existing --}}
                         <div x-show="mode === 'existing'" class="space-y-3">
                             <div>
-                                <label class="label-sm">Pilih Pegawai <span class="text-error">*</span></label>
-                                <select name="employee_user_id" id="head-user-select" class="input-field">
+                                <label class="label-sm bg-gray-300 text-transparent rounded w-32 mb-2 block">Pilih Pegawai</label>
+                                <select name="employee_user_id" id="head-user-select" class="input-field-wireframe">
                                     <option value="">-- Pilih Kepala Dinas --</option>
-                                    @foreach ($candidateUsers as $cu)
-                                    <option value="{{ $cu->id }}">
-                                        {{ $cu->name }} — {{ $cu->employee?->department?->name ?? 'Belum ada dept' }}
-                                    </option>
-                                    @endforeach
                                 </select>
-                                <p class="text-xs text-gray-400 mt-1">Hanya menampilkan pegawai dengan posisi Kepala Dinas</p>
+                                <p class="text-xs bg-gray-200 text-transparent rounded w-64 mt-2">Hanya menampilkan pegawai</p>
                             </div>
                         </div>
 
                         {{-- Mode: buat pegawai baru --}}
                         <div x-show="mode === 'new'" class="space-y-3">
                             <div>
-                                <label class="label-sm">Nama Lengkap <span class="text-error">*</span></label>
-                                <input type="text" name="name" placeholder="Nama Kepala Dinas" class="input-field">
+                                <label class="label-sm bg-gray-300 text-transparent rounded w-32 mb-2 block">Nama Lengkap</label>
+                                <input type="text" name="name" class="input-field-wireframe">
                             </div>
                             <div class="grid grid-cols-2 gap-3">
                                 <div>
-                                    <label class="label-sm">NIP <span class="text-error">*</span></label>
-                                    <input type="text" name="nip" placeholder="19XXXXXXXXXXXXXXXX" class="input-field font-mono">
+                                    <label class="label-sm bg-gray-300 text-transparent rounded w-16 mb-2 block">NIP</label>
+                                    <input type="text" name="nip" class="input-field-wireframe">
                                 </div>
                                 <div>
-                                    <label class="label-sm">Password Awal <span class="text-error">*</span></label>
-                                    <input type="password" name="password" placeholder="Min. 8 karakter" class="input-field">
+                                    <label class="label-sm bg-gray-300 text-transparent rounded w-28 mb-2 block">Password Awal</label>
+                                    <input type="password" name="password" class="input-field-wireframe">
                                 </div>
                             </div>
                             <div class="grid grid-cols-2 gap-3">
                                 <div>
-                                    <label class="label-sm">Email <span class="text-error">*</span></label>
-                                    <input type="email" name="email" class="input-field">
+                                    <label class="label-sm bg-gray-300 text-transparent rounded w-16 mb-2 block">Email</label>
+                                    <input type="email" name="email" class="input-field-wireframe">
                                 </div>
                                 <div>
-                                    <label class="label-sm">Nomor HP <span class="text-error">*</span></label>
-                                    <input type="text" name="phone" class="input-field">
+                                    <label class="label-sm bg-gray-300 text-transparent rounded w-20 mb-2 block">Nomor HP</label>
+                                    <input type="text" name="phone" class="input-field-wireframe">
                                 </div>
                             </div>
                         </div>
-
-                        @if ($errors->has('nip') || $errors->has('email'))
-                        <p class="text-xs text-error">{{ $errors->first() }}</p>
-                        @endif
                     </div>
 
-                    <div class="px-6 py-4 border-t border-gray-100 flex gap-3">
-                        <button type="button" @@click="close()" class="px-5 py-2.5 rounded-xl border border-gray-200 text-gray-700 text-sm font-semibold hover:bg-gray-10">Batal</button>
-                        <button type="submit" class="flex-1 py-2.5 rounded-xl bg-primary-500 hover:bg-primary-700 text-white text-sm font-semibold"
-                                x-text="headData?.hasHead ? 'Simpan Perubahan Kadis' : 'Tugaskan sebagai Kadis'"></button>
+                    <div class="px-6 py-4 border-t border-gray-200 flex gap-3">
+                        <button type="button" @@click="close()" class="px-5 py-2.5 rounded-xl border-2 border-dashed border-gray-300 bg-gray-100 text-transparent text-sm font-semibold">Batal</button>
+                        <button type="submit" class="flex-1 py-2.5 rounded-xl border-2 border-dashed border-gray-400 bg-gray-300 text-transparent text-sm font-semibold">Simpan Perubahan</button>
                     </div>
                 </form>
             </template>
@@ -487,35 +412,27 @@
     </template>
 
 
-    {{-- ════ MODAL HAPUS ════ --}}
+    {{-- ════ MODAL HAPUS (Wireframe) ════ --}}
     <template x-teleport="body">
     <div x-show="openMode === 'delete'" x-cloak
          class="fixed inset-0 z-50 flex items-center justify-center p-4"
          style="background:rgba(0,0,0,.45);"
          @@keydown.escape.window="close()">
-        <div class="bg-white rounded-2xl shadow-2xl w-full max-w-sm" @@click.stop
-             x-transition:enter="transition ease-out duration-200"
-             x-transition:enter-start="opacity-0 scale-95"
-             x-transition:enter-end="opacity-100 scale-100">
+        <div class="bg-white rounded-2xl border-2 border-dashed border-gray-300 shadow-2xl w-full max-w-sm" @@click.stop>
             <div class="p-6 text-center">
-                <div class="w-16 h-16 rounded-full bg-red-100 flex items-center justify-center mx-auto mb-4">
-                    <svg class="w-8 h-8 text-error" fill="none" viewBox="0 0 24 24">
-                        <path d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"
-                              stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
-                    </svg>
+                <div class="w-16 h-16 rounded-full bg-gray-200 flex items-center justify-center mx-auto mb-4">
+                    <div class="w-8 h-8 bg-gray-300 rounded-sm"></div>
                 </div>
-                <h3 class="text-base font-bold text-gray-900 mb-2">Hapus OPD?</h3>
-                <p class="text-sm text-gray-500 mb-1">
-                    Anda akan menghapus OPD <span class="font-semibold text-gray-900" x-text="deleteData?.name"></span>.
-                </p>
-                <p class="text-xs text-gray-400 mt-3">Semua kategori dan data terkait akan ikut terhapus. Tindakan ini tidak dapat dibatalkan.</p>
+                <h3 class="text-base font-bold bg-gray-300 text-transparent rounded w-32 mx-auto mb-2">Hapus OPD?</h3>
+                <p class="text-sm bg-gray-200 text-transparent rounded w-full mb-1">Anda akan menghapus OPD <span x-text="deleteData?.name"></span></p>
+                <p class="text-xs bg-gray-200 text-transparent rounded w-48 mx-auto mt-3">Semua kategori dan data terkait akan ikut terhapus</p>
             </div>
             <div class="px-6 pb-6 flex gap-3">
-                <button type="button" @@click="close()" class="flex-1 py-2.5 rounded-xl border border-gray-200 text-gray-700 text-sm font-semibold hover:bg-gray-10">Batal</button>
+                <button type="button" @@click="close()" class="flex-1 py-2.5 rounded-xl border-2 border-dashed border-gray-300 bg-gray-100 text-transparent text-sm font-semibold">Batal</button>
                 <template x-if="deleteData">
                     <form :action="`{{ url('admin/opd') }}/${deleteData.id}`" method="POST" class="flex-1">
                         @csrf @method('DELETE')
-                        <button type="submit" class="w-full py-2.5 rounded-xl bg-error hover:bg-red-700 text-white text-sm font-semibold">Ya, Hapus</button>
+                        <button type="submit" class="w-full py-2.5 rounded-xl border-2 border-dashed border-gray-400 bg-gray-300 text-transparent text-sm font-semibold">Ya, Hapus</button>
                     </form>
                 </template>
             </div>
@@ -526,9 +443,16 @@
 </div>
 
 <style>
-.input-field { width:100%; padding:.75rem 1rem; border-radius:.75rem; border:1px solid #E5E7EB; background:#F9FAFB; font-size:.875rem; color:#111827; outline:none; transition:all .15s; }
-.input-field:focus { background:white; border-color:#C01818; box-shadow:0 0 0 1px #C01818; }
-.label-sm { display:block; font-size:.75rem; font-weight:600; color:#374151; margin-bottom:.375rem; }
+/* Style input untuk bentuk wireframe */
+.input-field-wireframe { 
+    width: 100%; 
+    padding: .75rem 1rem; 
+    border-radius: .75rem; 
+    border: 2px dashed #D1D5DB; 
+    background: #F3F4F6; 
+    color: transparent; 
+    outline: none; 
+}
 [x-cloak] { display:none !important; }
 </style>
 
